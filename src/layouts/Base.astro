@@ -1,0 +1,53 @@
+---
+import bricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { sitio } from '../data/sitio';
+
+interface Props { titulo: string; descripcion: string; indexar?: boolean; esquema?: object }
+const { titulo, descripcion, indexar = true, esquema } = Astro.props;
+const imagen = new URL(sitio.imagen, sitio.url).href;
+const fuentes = `@font-face{font-family:Bricolage;src:url(${bricolage}) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:NunitoV;src:url(${nunito}) format('woff2');font-weight:200 1000;font-display:swap}`;
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="author" content={sitio.nombre} />
+    <meta name="theme-color" content="#6c32d9" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nunito} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fuentes}></style>
+    {indexar ? (
+      <>
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+        <link rel="canonical" href={`${sitio.url}/`} />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_PE" />
+        <meta property="og:site_name" content={sitio.nombre} />
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={descripcion} />
+        <meta property="og:url" content={`${sitio.url}/`} />
+        <meta property="og:image" content={imagen} />
+        <meta property="og:image:secure_url" content={imagen} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={sitio.imagenAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={titulo} />
+        <meta name="twitter:description" content={descripcion} />
+        <meta name="twitter:image" content={imagen} />
+        <meta name="twitter:image:alt" content={sitio.imagenAlt} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    {esquema && <script is:inline type="application/ld+json" set:html={JSON.stringify(esquema).replace(/</g, '\\u003c')} />}
+  </head>
+  <body><slot /></body>
+</html>

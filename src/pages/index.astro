@@ -1,0 +1,253 @@
+---
+import Base from '../layouts/Base.astro';
+import Flecha from '../components/Flecha.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import Figura from '../components/Figura.astro';
+import { esquema } from '../data/esquema';
+import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
+---
+<Base titulo={sitio.titulo} descripcion={sitio.descripcion} esquema={esquema}>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="/" aria-label="Mate Fácil Academy, inicio"><img src="/logo-matefacil.webp" alt="" width="360" height="440" /></a>
+      <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menú principal" hidden>
+        <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+      </button>
+      <nav aria-label="Principal" id="menu">
+        <ul>
+          <li><a href="#contenido" aria-current="location">Inicio</a></li>
+          <li><a href="#niveles">Niveles</a></li>
+          <li><a href="#como-empezar">Cómo funciona</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+      <a class="btn directo" href={wa()}><WhatsApp /> WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="contenedor hero__fila">
+        <div class="hero__texto">
+          <p class="vivo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3" /><path d="m16 10 6-4v12l-6-4" /></svg>
+            Clases online en vivo
+          </p>
+          <h1>Clases particulares<br /> de <span>matemáticas<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16Q170 -8 411 9Q421 11 416 15Q226 5 9 22Q0 23 4 16" fill="currentColor" /></svg></span></h1>
+          <div class="hero__apoyo">
+            <div>
+              <p class="bajada">De primaria a la universidad. Aprende a tu ritmo con un profesor que te guía paso a paso.</p>
+              <a class="btn secundario" href="#niveles">Ver niveles <Flecha /></a>
+            </div>
+            <div class="mascota" aria-hidden="true">
+              <svg class="garabatos" viewBox="0 0 600 500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+                <path d="M33 325l49-28 2 56zM73 304l10 5M63 342l4-10 11 6" />
+                <path d="M526 345q-13 28 10 18t12-19q-11-8-10 14t39 11m-4-11 7 12-14 7" />
+                <path d="M437 31l9-1 7 18 19-37 23 4M474 32l13 17m1-16-17 13" />
+                <path stroke="#ffb904" d="M56 118l-19-11m29-2-11-22m26 17 1-15" />
+                <path fill="#ffca29" stroke="none" d="M550 115q0 22 21 25-21 3-21 25-4-22-23-25 20-3 23-25M107 405q0 15 15 19-15 2-15 19-3-17-17-19 15-3 17-19" />
+              </svg>
+              <img src="/calculadora-1000.webp" srcset="/calculadora-540.webp 540w, /calculadora-1000.webp 1000w"
+                sizes="(max-width: 900px) 130px, 270px" width="1000" height="934" alt="" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+        <form id="formulario" class="ficha" action={`https://wa.me/${sitio.whatsapp}`} method="get" aria-labelledby="t-form">
+          <h2 id="t-form">Pide tu diagnóstico gratuito</h2>
+          <label>Tu nombre <input id="f-nombre" autocomplete="name" maxlength="80" required /></label>
+          <label>Nivel
+            <select id="f-nivel" required>
+              <option value="">Elige un nivel</option>
+              {servicios.map((s) => <option>{s.corto}</option>)}
+            </select>
+          </label>
+          <label>¿Qué tema o examen quieres trabajar? <textarea name="text" id="f-tema" rows="2" maxlength="500" required></textarea></label>
+          <button class="btn" type="submit"><WhatsApp /> Continuar en WhatsApp</button>
+          <p class="nota">Se abre WhatsApp con el mensaje listo. Esta página no guarda tus datos.</p>
+        </form>
+      </div>
+      <svg class="onda" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 5Q320 65 760 30T1440 19V51H0Z"/></svg>
+    </section>
+
+    <section id="niveles" class="contenedor resumen" aria-labelledby="que-es">
+      <h2 id="que-es">Elige tu <span>nivel</span></h2>
+      <ul class="niveles">
+        {servicios.map((s) => (
+          <li class={s.id}>
+            <a href={`#${s.id}`}>
+              <span class="icono" aria-hidden="true"></span>
+              <b>{s.corto}</b><Flecha />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>{resumen}</p>
+    </section>
+
+    {servicios.map((s) => {
+      const esIB = s.id === 'bachillerato-internacional';
+      return (
+        <section id={s.id} class:list={['servicio', s.id, esIB && 'servicio--ib']} aria-labelledby={`t-${s.id}`}>
+          <div class="contenedor servicio__fila">
+            <div class="servicio__texto">
+              <span class="icono" aria-hidden="true"></span>
+              <h2 id={`t-${s.id}`}>{s.titulo}</h2>
+              <p class="respuesta">{s.respuesta}</p>
+              <dl>
+                <div><dt>Para quién</dt><dd>{s.para}</dd></div>
+                <div><dt>Objetivo</dt><dd>{s.meta}</dd></div>
+              </dl>
+              <div class="listas">
+                <div><h3>Temas</h3><ul>{s.temas.map((t) => <li>{t}</li>)}</ul></div>
+                <div><h3>Cómo trabajamos</h3><ul>{s.trabajo.map((t) => <li>{t}</li>)}</ul></div>
+              </div>
+              <a class="btn" href={wa(s.mensaje)}>{s.boton}</a>
+            </div>
+            <article class="hoja" aria-label={`Ejercicio de muestra de ${s.corto}`}>
+              <h3>Ejercicio de práctica</h3>
+              <p class="hoja__enunciado">{s.ejercicio.enunciado}</p>
+              {s.ejercicio.video ? (
+                <video class="hoja__video" src={s.ejercicio.video.archivo} poster={s.ejercicio.video.portada} width={s.ejercicio.video.ancho} height={s.ejercicio.video.alto}
+                  aria-label={s.ejercicio.video.titulo} controls muted loop playsinline preload="none" />
+              ) : <Figura tipo={s.ejercicio.figura} alt={s.ejercicio.alt} />}
+              <details>
+                <summary>Ver la solución</summary>
+                <ol>{s.ejercicio.pasos.map((p) => <li>{p}</li>)}</ol>
+                <p class="hoja__respuesta">{s.ejercicio.respuesta}</p>
+              </details>
+            </article>
+            {esIB && (
+              <div class="ib">
+                <div>
+                  <h3>¿AA o AI?</h3>
+                  {ib.cursos.map((c) => <p><b>{c.nombre}.</b> {c.texto}</p>)}
+                </div>
+                <div>
+                  <table>
+                    <caption>Cuánto pesa cada prueba en la nota final</caption>
+                    <thead><tr><th scope="col">Prueba</th><th scope="col"><abbr title="Nivel Medio">SL</abbr></th><th scope="col"><abbr title="Nivel Superior">HL</abbr></th></tr></thead>
+                    <tbody>{ib.evaluacion.map((e) => <tr><th scope="row">{e.prueba}</th><td>{e.sl}</td><td>{e.hl}</td></tr>)}</tbody>
+                  </table>
+                  <p class="nota">{ib.nota} <a href="https://ibo.org/programmes/diploma-programme/curriculum/mathematics/" rel="noopener">Ver la página del IB</a></p>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    })}
+
+    <section id="como-empezar" class="contenedor bloque">
+      <h2>¿Cómo funcionan las clases?</h2>
+      <ol class="pasos">{pasos.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+      <p>¿Quieres probar antes? En <a href={sitio.zonaMateUrl}>Zona Mate</a> se practica gratis y se estima el nivel del alumno.</p>
+    </section>
+
+    <section id="preguntas" class="contenedor bloque preguntas">
+      <div><h2>Preguntas frecuentes</h2><span class="icono chat" aria-hidden="true"></span></div>
+      <div>{faqs.map((f) => <details id={f.id}><summary><h3>{f.p}</h3></summary><p>{f.r}</p></details>)}</div>
+    </section>
+
+    <section id="contacto" class="contacto">
+      <div class="contenedor contacto__fila">
+        <div>
+          <h2>Cuéntanos qué necesitas</h2>
+          <p>Indica el nivel y el tema que quieres practicar para coordinar tu diagnóstico. También puedes escribirnos al <a href={wa()}>{sitio.whatsappVisible}</a>.</p>
+          <a class="btn" href="#formulario">Pedir diagnóstico gratis <Flecha /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p><b>{sitio.nombre}</b><br />Clases de matemáticas online y en vivo</p>
+      <ul>
+        <li><a href={sitio.academiaUrl}>Web de la academia</a></li>
+        <li><a href={sitio.facebook} rel="noopener">Facebook</a></li>
+        <li><a href={sitio.tiktok} rel="noopener">TikTok</a></li>
+      </ul>
+      <p class="nota">Mate Fácil Academy no está afiliada al International Baccalaureate ni cuenta con su respaldo.<br />Actualizado el <time datetime={sitio.actualizado}>{new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+    </div>
+  </footer>
+
+  <a class="flotante" href={wa()} aria-label="Escribir por WhatsApp">
+    <WhatsApp />
+  </a>
+</Base>
+
+<script>
+  // Arma el mensaje de WhatsApp. Sin JavaScript, el formulario envía solo el tema.
+  const form = document.querySelector<HTMLFormElement>('#formulario')!;
+  const valor = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const texto = `Hola, soy ${valor('f-nombre')}. Quiero pedir el diagnóstico gratuito de matemáticas.\nNivel: ${valor('f-nivel')}\nTema: ${valor('f-tema')}`;
+    location.href = `${form.action}?text=${encodeURIComponent(texto)}`;
+  });
+
+  const boton = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const abrir = (estado: boolean) => {
+    boton.setAttribute('aria-expanded', String(estado));
+    menu.classList.toggle('abierto', estado);
+  };
+  boton.hidden = false;
+  document.addEventListener('click', (e) => abrir(boton.contains(e.target as Node) && !menu.classList.contains('abierto')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('abierto')) {
+      abrir(false);
+      boton.focus();
+    }
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!menu.contains(e.target as Node) && e.target !== boton) abrir(false);
+  });
+
+  const enlaces = Array.from(menu.querySelectorAll('a'));
+  const secciones = [...enlaces.map((a) => document.querySelector(a.hash)!), document.querySelector('#contacto')!];
+  let actual = -1;
+  const actualizar = () => {
+    const indice = secciones.findLastIndex((s) => s.getBoundingClientRect().top <= 140);
+    if (indice === actual) return;
+    actual = indice;
+    enlaces.forEach((a, i) => {
+      if (i === indice) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', actualizar, { passive: true });
+  actualizar();
+
+  function mostrarPregunta() {
+    const destino = document.getElementById(location.hash.slice(1));
+    if (destino instanceof HTMLDetailsElement) destino.open = true;
+  }
+  window.addEventListener('hashchange', mostrarPregunta);
+  mostrarPregunta();
+
+  // En pantallas sin margen lateral, el botón flotante no debe tapar el formulario (ver .flotante--tapa).
+  const flotante = document.querySelector('.flotante')!;
+  new IntersectionObserver(([e]) => flotante.classList.toggle('flotante--tapa', e.isIntersecting)).observe(form);
+
+  // Los videos arrancan sin sonido al llegar a ellos y se detienen al salir. Se descargan recién entonces.
+  // Si la persona pausa uno, no se vuelve a reproducir solo. Con «reducir movimiento» no arrancan solos.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const enPantalla = new WeakSet<Element>();
+    const vigia = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => {
+      const video = target as HTMLVideoElement;
+      if (isIntersecting) {
+        enPantalla.add(video);
+        video.play().catch(() => {});
+      } else {
+        enPantalla.delete(video);
+        video.pause();
+      }
+    }), { threshold: 0.5 });
+    document.querySelectorAll('video').forEach((video) => {
+      vigia.observe(video);
+      video.addEventListener('pause', () => { if (enPantalla.has(video) && !document.hidden) vigia.unobserve(video); });
+    });
+  }
+</script>
