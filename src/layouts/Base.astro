@@ -25,7 +25,7 @@ const fuentes = `@font-face{font-family:Bricolage;src:url(${bricolage}) format('
     <style is:inline set:html={fuentes}></style>
     {indexar ? (
       <>
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <link rel="canonical" href={`${sitio.url}/`} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA" />
         <meta property="og:type" content="website" />

@@ -4,11 +4,11 @@
   // Cuenta de Mate Fácil: evita publicar por error en otra cuenta.
   "account_id": "ebf436603c9236463e9981686ceceb09",
   "compatibility_date": "2026-12-01",
-  // Dirección provisional de Cloudflare. Pasar a false al activar el dominio propio.
+  // La dirección workers.dev sigue activa por los enlaces ya compartidos; la canónica es la del dominio propio.
   "workers_dev": true,
   "preview_urls": false,
-  // Descomentar al confirmar el dominio (debe coincidir con `url` en src/data/sitio.ts):
-  // "routes": [{ "pattern": "clases.matefacilacademy.org", "custom_domain": true }],
+  // Dominio propio (debe coincidir con `url` en src/data/sitio.ts):
+  "routes": [{ "pattern": "clases.matefacilacademy.org", "custom_domain": true }],
   // Sitio estático: Cloudflare sirve los archivos sin gastar requests. Cabeceras en public/_headers.
   // El Worker solo atiende /videos/*, para que se reproduzcan en Safari (ver worker/index.js).
   "main": "worker/index.js",

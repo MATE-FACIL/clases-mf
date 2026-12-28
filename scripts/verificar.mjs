@@ -25,6 +25,12 @@ const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
 exige(canonical?.startsWith('https://') && canonical === meta('og:url'), 'revisar canonical y og:url');
 exige(leer('sitemap.xml').includes(`<loc>${canonical}</loc>`), 'canonical ausente del sitemap');
 exige(leer('robots.txt').includes(`Sitemap: ${canonical}sitemap.xml`), 'sitemap ausente de robots.txt');
+// Todo archivo propio citado en sitemap, datos estructurados y llms debe existir en dist/
+const mapa = leer('sitemap.xml');
+exige((mapa.match(/<video:video>/g) ?? []).length === esquema['@graph'].filter((n) => n['@type'] === 'VideoObject').length, 'los videos del sitemap no coinciden con los datos estructurados');
+for (const texto of [mapa, JSON.stringify(esquema), leer('llms.txt'), leer('llms-full.txt')]) {
+  for (const [, ruta] of texto.matchAll(new RegExp(`${canonical}([\\w/.-]+\\.\\w+)`, 'g'))) exige(existsSync(`dist/${ruta}`), `no existe /${ruta}`);
+}
 for (const red of ['og', 'twitter']) {
   exige(meta(red + ':title') === titulo, `título de ${red}`);
   exige(meta(red + ':description') === descripcion, `descripción de ${red}`);

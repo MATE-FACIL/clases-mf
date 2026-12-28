@@ -27,6 +27,10 @@ ${servicios.map((s) => `- [${s.titulo}](${sitio.url}/#${s.id}): ${s.respuesta}`)
 - [Diagnóstico y niveles](${sitio.url}/#diagnostico)
 - [Versión completa en texto](${sitio.url}/llms-full.txt)
 
+## Videos de ejercicios
+
+${servicios.flatMap(({ ejercicio: { video: v } }) => (v ? [`- [${v.titulo}](${sitio.url}${v.archivo}): ${v.descripcion}`] : [])).join('\n')}
+
 ## Optional
 
 - [Sitio principal de la academia](${sitio.academiaUrl})
@@ -57,7 +61,7 @@ ${lista(s.trabajo)}
 Ejercicio de muestra: ${s.ejercicio.enunciado}
 ${s.ejercicio.pasos.map((p, i) => `${i + 1}. ${p}`).join('\n')}
 Respuesta: ${s.ejercicio.respuesta}
-${s.id === 'bachillerato-internacional' ? `
+${s.ejercicio.video ? `Video: [${s.ejercicio.video.titulo}](${sitio.url}${s.ejercicio.video.archivo}). ${s.ejercicio.video.descripcion}\n` : ''}${s.id === 'bachillerato-internacional' ? `
 ### Cursos de matemáticas del IB
 
 ${lista(ib.cursos.map((c) => `${c.nombre}: ${c.texto}`))}

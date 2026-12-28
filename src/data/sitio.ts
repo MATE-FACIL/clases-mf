@@ -3,7 +3,7 @@
 
 export const sitio = {
   nombre: 'Mate Fácil Academy',
-  url: 'https://clases-mf.mimatefacil2015.workers.dev', // PROVISIONAL: cambiar al tener dominio propio (también en wrangler.jsonc)
+  url: 'https://clases.matefacilacademy.org', // debe coincidir con `routes` en wrangler.jsonc
   academiaUrl: 'https://matefacilacademy.org',
   zonaMateUrl: 'https://matefacilacademy.org/zona-mate',
   diagnosticoUrl: 'https://aula.matefacilacademy.org/prueba-de-entrada',
