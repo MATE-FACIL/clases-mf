@@ -36,6 +36,14 @@ const grupos = [
     ],
   },
 ];
+// Fondo y celda de cada nivel en public/niveles.webp (3 × 2 dibujos)
+const dibujos: Record<string, string> = {
+  primaria: "--fondo: #fff1ce; --pos: 0 0",
+  secundaria: "--fondo: #d6f8ef; --pos: 50% 0",
+  preuniversitario: "--fondo: #ffe3dc; --pos: 100% 0",
+  "bachillerato-internacional": "--fondo: #dceeff; --pos: 0 100%",
+  universitarios: "--fondo: #ece2ff; --pos: 50% 100%",
+};
 const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <footer class="pie">
@@ -65,7 +73,7 @@ const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyl
         <h2 id="pie-niveles">Clases por nivel</h2>
         <ul>
           {servicios.map((s) => (
-            <li class={s.id}><a href={`#${s.id}`}><span class="loseta"><span class="icono" aria-hidden="true"></span></span>{s.corto}</a></li>
+            <li><a href={`#${s.id}`}><span class="loseta" style={dibujos[s.id]}><span class="icono" aria-hidden="true"></span></span>{s.corto}</a></li>
           ))}
         </ul>
       </nav>
@@ -107,7 +115,7 @@ const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyl
   .pie nav a:hover, .pie nav a:focus-visible { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; }
   .loseta { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .75rem; background: var(--fondo); }
   .loseta--linea { background: #ffffff1f; transition: background .2s, color .2s; }
-  .loseta .icono { width: 2.05rem; }
+  .icono { width: 2.05rem; aspect-ratio: 1; background: url("/niveles.webp") var(--pos) / 300% 200% no-repeat; }
   nav a:hover .loseta--linea { background: var(--amarillo); color: var(--noche); }
 
   .marca__logo { display: inline-block; background: white; border-radius: 1.2rem; padding: .7rem .95rem; }

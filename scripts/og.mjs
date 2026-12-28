@@ -9,23 +9,23 @@ try {
   const p = await navegador.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await p.goto(`http://localhost:${servidor.port}/`, { waitUntil: 'networkidle' });
   await p.evaluate(() => {
-    const texto = document.querySelector('.hero__texto');
-    texto.prepend(document.querySelector('.logo'));
-    // En la imagen va la calculadora grande en lugar del formulario
-    document.querySelector('#formulario').replaceWith(document.querySelector('.mascota'));
+    document.querySelector('.hero__texto').prepend(document.querySelector('.logo'));
+    document.querySelector('#formulario').replaceWith(document.querySelector('.familia'));
     document.querySelector('.bajada').textContent = 'De primaria a la universidad. Empieza con un diagnóstico gratuito.';
   });
   await p.addStyleTag({ content: `
-    .cabecera, .hero .secundario, .flotante, .onda, .saltar { display: none !important }
-    .hero__fila { width: 1100px; height: 630px; padding: 0; gap: 0; grid-template-columns: 54% 46%; }
+    .cabecera, .prueba, .onda, .saltar { display: none !important }
+    .hero__fila { width: 1090px; height: 630px; padding: 0; gap: 0; grid-template-columns: 55% 45%; }
     .hero__apoyo { display: block; }
-    .logo img { height: 106px; margin-bottom: 32px; }
+    .logo { display: block; width: fit-content; padding: 10px 17px; background: white; border-radius: 18px; margin-bottom: 24px; }
+    .logo img { height: 90px; }
     .hero h1 { font-size: 61px; }
     .bajada { max-width: 490px; font-size: 25px; }
+    .familia { aspect-ratio: 1.12; }
   ` });
   await p.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all(Array.from(document.images, (img) => img.decode()));
+    await Promise.all(Array.from(document.querySelectorAll('.hero img'), (img) => img.decode()));
   });
   await p.screenshot({ path: 'public/og.png' });
 } finally {

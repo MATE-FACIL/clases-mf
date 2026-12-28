@@ -16,7 +16,7 @@ export const sitio = {
   descripcion:
     'Clases de matemáticas online en vivo para primaria, secundaria, admisión, IB y universidad. Haz tu diagnóstico gratuito en Mate Fácil Academy.',
   imagen: '/og.png',
-  imagenAlt: 'Mate Fácil Academy. Clases particulares de matemáticas online con una calculadora sonriente sobre dos libros.',
+  imagenAlt: 'Mate Fácil Academy. Un padre y su hijo siguen una clase de matemáticas en línea.',
 };
 
 export const wa = (texto = 'Hola, vengo de la web de clases de Mate Fácil y quiero información.') =>

@@ -42,17 +42,8 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
               <p class="bajada">De primaria a la universidad. Aprende a tu ritmo con un profesor que te guía paso a paso.</p>
               <Diagnostico />
             </div>
-            <div class="mascota" aria-hidden="true">
-              <svg class="garabatos" viewBox="0 0 600 500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
-                <path d="M33 325l49-28 2 56zM73 304l10 5M63 342l4-10 11 6" />
-                <path d="M526 345q-13 28 10 18t12-19q-11-8-10 14t39 11m-4-11 7 12-14 7" />
-                <path d="M437 31l9-1 7 18 19-37 23 4M474 32l13 17m1-16-17 13" />
-                <path stroke="#ffb904" d="M56 118l-19-11m29-2-11-22m26 17 1-15" />
-                <path fill="#ffca29" stroke="none" d="M550 115q0 22 21 25-21 3-21 25-4-22-23-25 20-3 23-25M107 405q0 15 15 19-15 2-15 19-3-17-17-19 15-3 17-19" />
-              </svg>
-              <img src="/calculadora-1000.webp" srcset="/calculadora-540.webp 540w, /calculadora-1000.webp 1000w"
-                sizes="(max-width: 900px) 130px, 270px" width="1000" height="934" alt="" fetchpriority="high" />
-            </div>
+            <img class="familia" src="/clases/padre-e-hijo.webp" width="1254" height="623"
+              alt="Un padre y su hijo siguen una clase en la computadora" fetchpriority="high" />
           </div>
         </div>
         <form id="formulario" class="ficha" action={`https://wa.me/${sitio.whatsapp}`} method="get" aria-labelledby="t-form">
@@ -84,7 +75,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
         {servicios.map((s) => (
           <li class={s.id}>
             <a href={`#${s.id}`}>
-              <span class="icono" aria-hidden="true"></span>
+              <img src={`/clases/${s.id}.webp`} width="506" height="506" loading="lazy" alt="" />
               <b>{s.corto}</b><Flecha />
             </a>
           </li>
@@ -99,7 +90,6 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
         <section id={s.id} class:list={['servicio', s.id, esIB && 'servicio--ib']} aria-labelledby={`t-${s.id}`}>
           <div class="contenedor servicio__fila">
             <div class="servicio__texto">
-              <span class="icono" aria-hidden="true"></span>
               <h2 id={`t-${s.id}`}>{s.titulo}</h2>
               <p class="respuesta">{s.respuesta}</p>
               <dl>
@@ -149,16 +139,20 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
 
     <section id="como-empezar" class="contenedor bloque">
       <h2>¿Cómo funcionan las clases?</h2>
-      <div class="fotos">
-        <img src="/profesor.webp" alt="Un profesor acompaña a dos estudiantes frente a la computadora" loading="lazy" />
-        <img src="/familia.webp" alt="Una madre y su hijo siguen una clase en línea" loading="lazy" />
+      <div class="metodo">
+        <img src="/clases/clase-online.webp" width="810" height="622" alt="Una profesora explica un ejercicio durante una clase en línea" loading="lazy" />
+        <div>
+          <ol class="pasos">{pasos.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+          <p>¿Quieres probar antes? En <a href={sitio.zonaMateUrl}>Zona Mate</a> se practica gratis y se estima el nivel del alumno.</p>
+        </div>
       </div>
-      <ol class="pasos">{pasos.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
-      <p>¿Quieres probar antes? En <a href={sitio.zonaMateUrl}>Zona Mate</a> se practica gratis y se estima el nivel del alumno.</p>
     </section>
 
     <section id="preguntas" class="contenedor bloque preguntas">
-      <div><h2>Preguntas frecuentes</h2><span class="icono chat" aria-hidden="true"></span></div>
+      <div>
+        <h2>Preguntas frecuentes</h2>
+        <img src="/clases/docente.webp" alt="Profesor en una videollamada" width="506" height="506" loading="lazy" />
+      </div>
       <div>{faqs.map((f) => <details id={f.id}><summary><h3>{f.p}</h3></summary><p>{f.r}</p></details>)}</div>
     </section>
 
@@ -247,7 +241,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
     }
     flotante.hidden = visibles.size > 0;
   });
-  document.querySelectorAll('main .prueba, #formulario, .pie').forEach(el => observador.observe(el));
+  document.querySelectorAll('main .prueba, #formulario, #niveles, .pie').forEach(el => observador.observe(el));
 
   // Los videos arrancan sin sonido al llegar a ellos y se detienen al salir. Se descargan recién entonces.
   // Si la persona pausa uno, no se vuelve a reproducir solo. Con «reducir movimiento» no arrancan solos.
