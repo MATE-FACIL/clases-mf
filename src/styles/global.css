@@ -32,8 +32,8 @@ a { color: var(--morado); text-underline-offset: .2em; }
 .cabecera nav a:hover, .cabecera a[aria-current] { color: var(--morado); }
 .cabecera a[aria-current]::after { content: ''; position: absolute; inset: auto 0 .2rem; height: 3px; background: currentColor; border-radius: 1rem; }
 .directo { min-height: 2.9rem; padding: .55rem 1.3rem; gap: .5rem; font-size: 1rem; }
-.directo, .ficha .btn, .flotante { background: #087d50; }
-.directo:hover, .ficha .btn:hover, .flotante:hover { background: #056441; }
+.directo, .ficha .btn { background: #087d50; }
+.directo:hover, .ficha .btn:hover { background: #056441; }
 .menu-toggle { display: none; }
 
 /* Cuaderno de matemáticas */
@@ -113,7 +113,7 @@ dt { font-weight: 800; }
 
 .servicio--ib { background: radial-gradient(ellipse at top right, #5c32ab, var(--noche)); color: white; }
 .servicio--ib .servicio__texto .btn { background: var(--amarillo); color: var(--noche); }
-.servicio--ib .btn:hover { background: var(--blanco); }
+.servicio--ib .servicio__texto .btn:hover { background: var(--blanco); }
 .servicio--ib .listas li::marker { color: var(--amarillo); }
 .servicio--ib .nota { color: #d9cbe5; margin-top: 1rem; }
 .servicio--ib .nota a { color: var(--amarillo); }
@@ -139,20 +139,16 @@ tbody th { font-weight: 600; } abbr { text-decoration: none; }
 
 .contacto__fila { position: relative; padding-block: clamp(3rem, 7vw, 5rem); }
 .contacto__fila > div p { margin: 1rem 0 1.8rem; max-width: 38em; }
-.ficha { display: grid; gap: .85rem; padding: 1.6rem; text-align: left; background: white; border-radius: 1.5rem; box-shadow: 0 16px 36px #27194412; }
+.ficha { display: grid; gap: .6rem; padding: 1.6rem; text-align: left; background: white; border-radius: 1.5rem; box-shadow: 0 16px 36px #27194412; }
 .ficha h2 { font-size: 1.5rem; }
 label { display: grid; gap: .35rem; font-weight: 750; }
-input, select, textarea { width: 100%; font: 500 1.0625rem/1.4 var(--texto); color: var(--noche); padding: .75rem .9rem; border: 1.5px solid #8a749c; border-radius: .5rem; background: var(--blanco); }
+input, select, textarea { width: 100%; font: 500 1.0625rem/1.4 var(--texto); color: var(--noche); padding: .48rem .8rem; border: 1.5px solid #8a749c; border-radius: .5rem; background: var(--blanco); }
 textarea { resize: vertical; }
 
 .pie { padding-block: 2.2rem 5.5rem; }
 .pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem 3rem; }
 .pie ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
 .pie .nota { flex-basis: 100%; }
-.flotante { position: fixed; z-index: 9; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; color: var(--blanco); box-shadow: 0 4px 14px rgb(42 11 63 / .3); transition: background .15s; }
-.flotante svg { width: 2rem; height: 2rem; }
-/* Sin margen lateral libre taparía el formulario: se oculta solo mientras este se ve. */
-@media (max-width: 1360px) { .flotante--tapa { visibility: hidden; } }
 .no-existe { padding-block: 6rem; }
 .no-existe p { margin: 1rem 0 2rem; }
 
@@ -207,4 +203,30 @@ textarea { resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* Portada y acceso a la prueba de entrada */
+.hero { background: radial-gradient(ellipse at 80% 10%, #6738a3, #452778 55%, #301652); }
+.hero::before { opacity: .14; }
+.hero__texto, .hero .bajada { color: white; }
+.hero h1 span { color: var(--amarillo); }
+.hero h1 svg { color: #ff9147; }
+.hero .garabatos { color: white; }
+.prueba { display: grid; justify-items: center; text-align: center; gap: .4rem; margin-top: 1rem; }
+.prueba .btn { margin: 0; background: var(--amarillo); color: var(--noche); line-height: 1.15; padding-inline: 1rem; }
+.prueba .btn:hover { background: #ffdf76; }
+.prueba small { font-size: .82rem; line-height: 1.35; font-weight: 700; }
+.hero .prueba { justify-items: start; text-align: left; }
+.prueba--fija { position: fixed; z-index: 9; right: 1rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); width: min(19rem, 100% - 2rem); border-radius: 1.4rem; padding: .4rem .4rem .6rem; background: #452778; color: white; box-shadow: 0 4px 18px #24183f44; }
+.prueba--fija[hidden] { display: none; }
+.prueba--fija .btn { width: 100%; font-size: .96rem; min-height: 2.6rem; }
+.prueba--fija small { font-size: .75rem; }
+.fotos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; margin-top: 2rem; }
+.fotos img { width: 100%; height: clamp(10rem, 26vw, 22rem); object-fit: cover; object-position: 50% 40%; border-radius: 1.5rem; }
+.pie { padding-bottom: 8rem; }
+@media (max-width: 600px) {
+  .hero__apoyo { grid-template-columns: 1fr; position: relative; }
+  .hero .bajada { width: 67%; }
+  .hero .mascota { position: absolute; right: 0; top: 0; width: 32%; }
+  .fotos { grid-template-columns: 1fr 1fr; gap: .5rem; }
 }

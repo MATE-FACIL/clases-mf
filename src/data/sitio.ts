@@ -6,14 +6,15 @@ export const sitio = {
   url: 'https://clases-mf.mimatefacil2015.workers.dev', // PROVISIONAL: cambiar al tener dominio propio (también en wrangler.jsonc)
   academiaUrl: 'https://matefacilacademy.org',
   zonaMateUrl: 'https://matefacilacademy.org/zona-mate',
-  whatsapp: '51922005096', // internacional, sin "+" ni espacios
-  whatsappVisible: '+51 922 005 096',
+  diagnosticoUrl: 'https://aula.matefacilacademy.org/prueba-de-entrada',
+  whatsapp: '51992005096', // internacional, sin "+" ni espacios
+  whatsappVisible: '+51 992 005 096',
   facebook: 'https://www.facebook.com/mimatefacilperu',
   tiktok: 'https://www.tiktok.com/@mate_facil',
-  actualizado: '2026-12-24',
+  actualizado: '2026-12-28',
   titulo: 'Clases particulares de matemáticas online | Mate Fácil',
   descripcion:
-    'Clases de matemáticas online en vivo para primaria, secundaria, admisión, IB y universidad. Pide tu diagnóstico gratuito por WhatsApp en Mate Fácil Academy.',
+    'Clases de matemáticas online en vivo para primaria, secundaria, admisión, IB y universidad. Haz tu diagnóstico gratuito en Mate Fácil Academy.',
   imagen: '/og.png',
   imagenAlt: 'Mate Fácil Academy. Clases particulares de matemáticas online con una calculadora sonriente sobre dos libros.',
 };
@@ -69,7 +70,7 @@ export const servicios: Servicio[] = [
       },
     },
     mensaje: 'Hola, quiero información sobre las clases de matemáticas para primaria.',
-    boton: 'Consultar por primaria',
+    boton: 'Consultar por clases para primaria',
   },
   {
     id: 'secundaria',
@@ -87,6 +88,13 @@ export const servicios: Servicio[] = [
       respuesta: 'Mide 5 m de ancho y 8 m de largo.',
       figura: 'terreno',
       alt: 'Rectángulo de ancho x y largo x más 3, con área de 40 metros cuadrados',
+      video: {
+        archivo: '/videos/terreno-secundaria.mp4',
+        portada: '/videos/terreno-secundaria.webp',
+        titulo: '¿Cuánto mide cada lado del terreno?',
+        descripcion: 'Planteamos y factorizamos la ecuación del área para hallar los lados de 5 y 8 metros.',
+        segundos: 25, fecha: '2026-12-28', ancho: 640, alto: 800,
+      },
     },
     mensaje: 'Hola, quiero información sobre las clases de matemáticas para secundaria.',
     boton: 'Consultar por secundaria',
@@ -107,6 +115,13 @@ export const servicios: Servicio[] = [
       respuesta: 'Lo llenan en 2 horas.',
       figura: 'tanque',
       alt: 'Tanque con dos caños: en una hora uno llena un sexto y el otro un tercio, la mitad en total',
+      video: {
+        archivo: '/videos/tanque-preuniversitario.mp4',
+        portada: '/videos/tanque-preuniversitario.webp',
+        titulo: 'Dos caños, un solo tanque',
+        descripcion: 'Sumamos las fracciones del tanque que llena cada caño por hora para calcular el tiempo total.',
+        segundos: 45, fecha: '2026-12-28', ancho: 1080, alto: 1350,
+      },
     },
     mensaje: 'Hola, quiero información sobre las clases preuniversitarias de matemáticas.',
     boton: 'Consultar por preuniversitario',
@@ -127,6 +142,13 @@ export const servicios: Servicio[] = [
       respuesta: 'Máximo local en (−1, 3) y mínimo local en (1, −1).',
       figura: 'cubica',
       alt: 'Gráfica de x al cubo menos 3x más 1, con un máximo local en (−1, 3) y un mínimo local en (1, −1)',
+      video: {
+        archivo: '/videos/curva-ib.mp4',
+        portada: '/videos/curva-ib.webp',
+        titulo: '¿Dónde se queda plana la curva?',
+        descripcion: 'Localizamos y clasificamos los puntos estacionarios de la función cúbica mediante derivadas.',
+        segundos: 49.667, fecha: '2026-12-28', ancho: 1080, alto: 1350,
+      },
     },
     mensaje: 'Hola, quiero información sobre las clases de matemáticas para el Bachillerato Internacional (IB).',
     boton: 'Consultar por IB',
@@ -147,6 +169,13 @@ export const servicios: Servicio[] = [
       respuesta: 'El área es 9/2 unidades cuadradas.',
       figura: 'area',
       alt: 'Región sombreada entre la parábola y = x² y la recta y = x + 2, de x = −1 a x = 2',
+      video: {
+        archivo: '/videos/area-universidad.mp4',
+        portada: '/videos/area-universidad.webp',
+        titulo: 'Área entre una recta y una parábola',
+        descripcion: 'Hallamos las intersecciones e integramos la diferencia de las funciones entre −1 y 2.',
+        segundos: 25, fecha: '2026-12-28', ancho: 640, alto: 800,
+      },
     },
     mensaje: 'Hola, quiero información sobre las clases de matemáticas para universitarios.',
     boton: 'Consultar por universidad',
@@ -176,7 +205,7 @@ export const pasos = [
 ];
 
 export const faqs = [
-  { id: 'como-pedir', p: '¿Cómo pido el diagnóstico gratuito de matemáticas?', r: 'Completa el formulario con tu nombre, nivel y tema de interés. Se abrirá WhatsApp con el mensaje listo para que lo revises y lo envíes. Por ese medio coordinamos el diagnóstico.' },
+  { id: 'como-pedir', p: '¿Cómo pido el diagnóstico gratuito de matemáticas?', r: 'Pulsa «Hacer diagnóstico gratuito» para abrir la prueba de entrada. La primera vez puede tardar hasta 40 segundos en cargar. Si necesitas ayuda, escríbenos por WhatsApp.' },
   { id: 'modalidad', p: '¿Las clases son online o presenciales?', r: 'Las clases son online y en vivo, con un profesor. No son videos grabados: el alumno pregunta y resuelve durante la sesión. Solo necesita internet y una computadora, tablet o laptop.' },
   { id: 'precio', p: '¿Cuánto cuestan las clases particulares de matemáticas?', r: 'El precio depende del nivel, la cantidad de clases y la frecuencia. Escríbenos por WhatsApp con esos datos y te enviamos el precio antes de que tomes una decisión.' },
   { id: 'diagnostico', p: '¿Cómo sé en qué nivel está mi hijo?', r: 'Empezamos con un diagnóstico gratuito que ubica al alumno en uno de cuatro niveles: Prebásico, Básico, Intermedio o Avanzado. El plan parte de ese resultado, aunque no coincida con su grado.' },

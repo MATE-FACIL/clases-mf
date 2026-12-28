@@ -1,4 +1,5 @@
 ---
+import Diagnostico from '../components/Diagnostico.astro';
 import Base from '../layouts/Base.astro';
 import Flecha from '../components/Flecha.astro';
 import WhatsApp from '../components/WhatsApp.astro';
@@ -38,7 +39,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
           <div class="hero__apoyo">
             <div>
               <p class="bajada">De primaria a la universidad. Aprende a tu ritmo con un profesor que te guía paso a paso.</p>
-              <a class="btn secundario" href="#niveles">Ver niveles <Flecha /></a>
+              <Diagnostico />
             </div>
             <div class="mascota" aria-hidden="true">
               <svg class="garabatos" viewBox="0 0 600 500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
@@ -54,15 +55,19 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
           </div>
         </div>
         <form id="formulario" class="ficha" action={`https://wa.me/${sitio.whatsapp}`} method="get" aria-labelledby="t-form">
-          <h2 id="t-form">Pide tu diagnóstico gratuito</h2>
-          <label>Tu nombre <input id="f-nombre" autocomplete="name" maxlength="80" required /></label>
+          <h2 id="t-form">Consulta por clases</h2>
+          <label>Nombre del padre de familia <input id="f-nombre" autocomplete="name" maxlength="80" required /></label>
+          <label>Teléfono <input id="f-telefono" type="tel" autocomplete="tel" maxlength="24" required /></label>
+          <label>Alumno(a) <input id="f-alumno" maxlength="80" required /></label>
+          <label>Distrito <input id="f-distrito" maxlength="80" /></label>
+          <label>Colegio <input id="f-colegio" maxlength="100" /></label>
           <label>Nivel
             <select id="f-nivel" required>
               <option value="">Elige un nivel</option>
               {servicios.map((s) => <option>{s.corto}</option>)}
             </select>
           </label>
-          <label>¿Qué tema o examen quieres trabajar? <textarea name="text" id="f-tema" rows="2" maxlength="500" required></textarea></label>
+          <label>Mensaje <textarea name="text" id="f-mensaje" rows="2" maxlength="500"></textarea></label>
           <button class="btn" type="submit"><WhatsApp /> Continuar en WhatsApp</button>
           <p class="nota">Se abre WhatsApp con el mensaje listo. Esta página no guarda tus datos.</p>
         </form>
@@ -111,6 +116,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
                 <video class="hoja__video" src={s.ejercicio.video.archivo} poster={s.ejercicio.video.portada} width={s.ejercicio.video.ancho} height={s.ejercicio.video.alto}
                   aria-label={s.ejercicio.video.titulo} controls muted loop playsinline preload="none" />
               ) : <Figura tipo={s.ejercicio.figura} alt={s.ejercicio.alt} />}
+              {s.ejercicio.video && <Diagnostico />}
               <details>
                 <summary>Ver la solución</summary>
                 <ol>{s.ejercicio.pasos.map((p) => <li>{p}</li>)}</ol>
@@ -140,6 +146,10 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
 
     <section id="como-empezar" class="contenedor bloque">
       <h2>¿Cómo funcionan las clases?</h2>
+      <div class="fotos">
+        <img src="/profesor.webp" alt="Un profesor acompaña a dos estudiantes frente a la computadora" loading="lazy" />
+        <img src="/familia.webp" alt="Una madre y su hijo siguen una clase en línea" loading="lazy" />
+      </div>
       <ol class="pasos">{pasos.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
       <p>¿Quieres probar antes? En <a href={sitio.zonaMateUrl}>Zona Mate</a> se practica gratis y se estima el nivel del alumno.</p>
     </section>
@@ -153,8 +163,8 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
       <div class="contenedor contacto__fila">
         <div>
           <h2>Cuéntanos qué necesitas</h2>
-          <p>Indica el nivel y el tema que quieres practicar para coordinar tu diagnóstico. También puedes escribirnos al <a href={wa()}>{sitio.whatsappVisible}</a>.</p>
-          <a class="btn" href="#formulario">Pedir diagnóstico gratis <Flecha /></a>
+          <p>Cuéntanos qué tema quieres practicar y en qué nivel estás. También puedes escribirnos al <a href={wa()}>{sitio.whatsappVisible}</a>.</p>
+          <a class="btn" href="#formulario">Consultar por clases <Flecha /></a>
         </div>
       </div>
     </section>
@@ -172,18 +182,25 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
     </div>
   </footer>
 
-  <a class="flotante" href={wa()} aria-label="Escribir por WhatsApp">
-    <WhatsApp />
-  </a>
+  <Diagnostico flotante />
 </Base>
 
 <script>
-  // Arma el mensaje de WhatsApp. Sin JavaScript, el formulario envía solo el tema.
+  // Arma el mensaje de WhatsApp. Sin JavaScript, el formulario envía solo el mensaje.
   const form = document.querySelector<HTMLFormElement>('#formulario')!;
   const valor = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const texto = `Hola, soy ${valor('f-nombre')}. Quiero pedir el diagnóstico gratuito de matemáticas.\nNivel: ${valor('f-nivel')}\nTema: ${valor('f-tema')}`;
+    const texto = [
+      'Hola, quiero información sobre las clases de matemáticas.',
+      'Nombre del padre de familia: ' + valor('f-nombre'),
+      'Teléfono: ' + valor('f-telefono'),
+      'Alumno(a): ' + valor('f-alumno'),
+      'Distrito: ' + valor('f-distrito'),
+      'Colegio: ' + valor('f-colegio'),
+      'Nivel: ' + valor('f-nivel'),
+      'Mensaje: ' + valor('f-mensaje'),
+    ].join('\n');
     location.href = `${form.action}?text=${encodeURIComponent(texto)}`;
   });
 
@@ -227,9 +244,17 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
   window.addEventListener('hashchange', mostrarPregunta);
   mostrarPregunta();
 
-  // En pantallas sin margen lateral, el botón flotante no debe tapar el formulario (ver .flotante--tapa).
-  const flotante = document.querySelector('.flotante')!;
-  new IntersectionObserver(([e]) => flotante.classList.toggle('flotante--tapa', e.isIntersecting)).observe(form);
+  // Oculta el acceso fijo cuando ya hay otro visible o se está llenando la ficha.
+  const flotante = document.querySelector<HTMLElement>('.prueba--fija')!;
+  const visibles = new Set<Element>();
+  const observador = new IntersectionObserver((entradas) => {
+    for (const entrada of entradas) {
+      if (entrada.isIntersecting) visibles.add(entrada.target);
+      else visibles.delete(entrada.target);
+    }
+    flotante.hidden = visibles.size > 0;
+  });
+  document.querySelectorAll('main .prueba, #formulario').forEach(el => observador.observe(el));
 
   // Los videos arrancan sin sonido al llegar a ellos y se detienen al salir. Se descargan recién entonces.
   // Si la persona pausa uno, no se vuelve a reproducir solo. Con «reducir movimiento» no arrancan solos.

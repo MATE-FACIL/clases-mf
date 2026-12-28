@@ -1,0 +1,9 @@
+---
+import { sitio } from '../data/sitio';
+import Flecha from './Flecha.astro';
+const { flotante = false } = Astro.props;
+---
+<div class:list={['prueba', flotante && 'prueba--fija']}>
+  <a class="btn" href={sitio.diagnosticoUrl}>Hacer diagnóstico gratuito <Flecha /></a>
+  <small>La primera vez puede tardar hasta 40 segundos.</small>
+</div>

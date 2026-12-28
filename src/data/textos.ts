@@ -20,7 +20,7 @@ ${servicios.map((s) => `- [${s.titulo}](${sitio.url}/#${s.id}): ${s.respuesta}`)
 
 ## Información
 
-- [Pedir diagnóstico gratuito](${sitio.url}/#formulario)
+- [Hacer diagnóstico gratuito](${sitio.diagnosticoUrl})
 - [Cómo empezar](${sitio.url}/#como-empezar): ${pasos.map((p) => p.titulo.toLowerCase()).join(', ')}.
 - [Preguntas frecuentes](${sitio.url}/#preguntas): modalidad, precio, nivel, IB y admisión.
 - [Precio de las clases](${sitio.url}/#precio)
