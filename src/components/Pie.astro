@@ -1,0 +1,132 @@
+---
+import WhatsApp from './WhatsApp.astro';
+import { servicios, sitio, wa } from '../data/sitio';
+
+// Iconos de línea de 24 × 24
+const trazos = {
+  inicio: 'M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6',
+  niveles: 'M3 20h18M3 20v-4h6v-4h6V8h6v12',
+  funciona: 'M3 5h18v12H3zM8 21h8M12 17v4M10.3 8.3v5.4l4.4-2.7z',
+  preguntas: 'M12 21a9 9 0 1 0-8-4.9L3 21l4.9-1A9 9 0 0 0 12 21M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.6v.1',
+  consulta: 'M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4',
+  diagnostico: 'M9 4H5v17h14V4h-4M9 2.5h6v3.5H9zM8.5 13.5l2.5 2.5 4.5-5',
+  practica: 'M5 3h14v18H5zM8.5 6.5h7v3h-7zM8.5 13.5v.1M12 13.5v.1M15.5 13.5v.1M8.5 17.5v.1M12 17.5v.1M15.5 17.5v.1',
+  academia: 'M2 9.5 12 5l10 4.5L12 14zM6 11.5V17c3.5 2.6 8.5 2.6 12 0v-5.5M22 9.5V15',
+};
+
+const grupos = [
+  {
+    id: 'pie-pagina',
+    titulo: 'En esta página',
+    enlaces: [
+      { href: '#contenido', texto: 'Inicio', icono: trazos.inicio },
+      { href: '#niveles', texto: 'Niveles', icono: trazos.niveles },
+      { href: '#como-empezar', texto: 'Cómo funciona', icono: trazos.funciona },
+      { href: '#preguntas', texto: 'Preguntas frecuentes', icono: trazos.preguntas },
+      { href: '#formulario', texto: 'Consultar por clases', icono: trazos.consulta },
+    ],
+  },
+  {
+    id: 'pie-recursos',
+    titulo: 'Practica y conoce más',
+    enlaces: [
+      { href: sitio.diagnosticoUrl, texto: 'Diagnóstico gratuito', icono: trazos.diagnostico },
+      { href: sitio.zonaMateUrl, texto: 'Práctica en Zona Mate', icono: trazos.practica },
+      { href: sitio.academiaUrl, texto: 'Web de la academia', icono: trazos.academia },
+    ],
+  },
+];
+const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__fila">
+      <div class="marca">
+        <a class="marca__logo" href="#contenido" aria-label="Mate Fácil Academy, volver al inicio">
+          <img src="/logo-matefacil.webp" alt="" width="360" height="440" loading="lazy" />
+        </a>
+        <p>Clases de matemáticas online y en vivo, de primaria a la universidad.</p>
+        <a class="numero" href={wa()}><WhatsApp /><span><small>Escríbenos por WhatsApp</small>{sitio.whatsappVisible}</span></a>
+        <ul class="redes">
+          <li>
+            <a href={sitio.facebook} rel="noopener" aria-label="Facebook de Mate Fácil">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14.6 8.5V6.6c0-.9.3-1.4 1.5-1.4H18V2.1C17.6 2 16.6 2 15.4 2 12.7 2 11 3.5 11 6.1v2.4H8V12h3v10h3.6V12h2.9l.5-3.5z" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href={sitio.tiktok} rel="noopener" aria-label="TikTok de Mate Fácil">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.65c.27 0 .53.04.77.12V9.72a5.7 5.7 0 0 0-.77-.05A5.73 5.73 0 1 0 15.54 15.4V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav aria-labelledby="pie-niveles">
+        <h2 id="pie-niveles">Clases por nivel</h2>
+        <ul>
+          {servicios.map((s) => (
+            <li class={s.id}><a href={`#${s.id}`}><span class="loseta"><span class="icono" aria-hidden="true"></span></span>{s.corto}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      {grupos.map((g) => (
+        <nav aria-labelledby={g.id}>
+          <h2 id={g.id}>{g.titulo}</h2>
+          <ul>
+            {g.enlaces.map((e) => (
+              <li>
+                <a href={e.href}>
+                  <span class="loseta loseta--linea">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={e.icono} /></svg>
+                  </span>
+                  {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="legal">
+      <p>Mate Fácil Academy no está afiliada al International Baccalaureate ni cuenta con su respaldo.</p>
+      <p>Actualizado el <time datetime={sitio.actualizado}>{fecha}</time></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie { background: radial-gradient(ellipse at 12% 0, #5a2f95, #351a5e 55%, #24183f); color: white; padding-block: clamp(2.8rem, 5vw, 4.2rem) 1.6rem; }
+  .pie__fila { display: grid; grid-template-columns: 1.35fr 1.15fr 1fr 1.05fr; gap: 2.5rem clamp(1.5rem, 3vw, 3rem); }
+  .pie a { color: white; text-decoration: none; }
+  .pie a:focus-visible { outline-color: var(--amarillo); }
+  h2 { font-size: 1.12rem; letter-spacing: -.01em; color: var(--amarillo); margin-bottom: .9rem; }
+  ul { list-style: none; }
+  nav ul { display: grid; gap: .35rem; }
+  nav a { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; font-weight: 700; line-height: 1.2; }
+  .pie nav a:hover, .pie nav a:focus-visible { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; }
+  .loseta { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .75rem; background: var(--fondo); }
+  .loseta--linea { background: #ffffff1f; transition: background .2s, color .2s; }
+  .loseta .icono { width: 2.05rem; }
+  nav a:hover .loseta--linea { background: var(--amarillo); color: var(--noche); }
+
+  .marca__logo { display: inline-block; background: white; border-radius: 1.2rem; padding: .7rem .95rem; }
+  .marca__logo img { height: 5.2rem; width: auto; }
+  .marca p { margin: 1rem 0 1.2rem; max-width: 20em; }
+  .numero { display: inline-flex; align-items: center; gap: .7rem; padding: .6rem 1.2rem .6rem .95rem; border-radius: 1.1rem; background: #087d50; font-weight: 850; font-size: 1.1rem; line-height: 1.25; transition: background .2s; }
+  .numero:hover { background: #056441; }
+  .numero small { display: block; font-size: .82rem; font-weight: 650; }
+  .redes { display: flex; gap: .6rem; margin-top: 1rem; }
+  .redes a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #ffffff1f; transition: background .2s, color .2s; }
+  .pie .redes a:hover { background: var(--amarillo); color: var(--noche); }
+
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; margin-top: 2.6rem; padding-top: 1.3rem; border-top: 1px solid #ffffff2e; font-size: .9rem; color: #d9cdea; }
+
+  @media (max-width: 1020px) { .pie__fila { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) {
+    .pie__fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem .8rem; }
+    .marca, nav:last-child { grid-column: 1 / -1; }
+    .numero { display: flex; }
+    nav a { gap: .55rem; font-size: 1rem; }
+  }
+</style>

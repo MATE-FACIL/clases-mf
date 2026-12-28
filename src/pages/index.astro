@@ -2,6 +2,7 @@
 import Diagnostico from '../components/Diagnostico.astro';
 import Base from '../layouts/Base.astro';
 import Flecha from '../components/Flecha.astro';
+import Pie from '../components/Pie.astro';
 import WhatsApp from '../components/WhatsApp.astro';
 import Figura from '../components/Figura.astro';
 import { esquema } from '../data/esquema';
@@ -172,17 +173,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
     </section>
   </main>
 
-  <footer class="pie">
-    <div class="contenedor pie__fila">
-      <p><b>{sitio.nombre}</b><br />Clases de matemáticas online y en vivo</p>
-      <ul>
-        <li><a href={sitio.academiaUrl}>Web de la academia</a></li>
-        <li><a href={sitio.facebook} rel="noopener">Facebook</a></li>
-        <li><a href={sitio.tiktok} rel="noopener">TikTok</a></li>
-      </ul>
-      <p class="nota">Mate Fácil Academy no está afiliada al International Baccalaureate ni cuenta con su respaldo.<br />Actualizado el <time datetime={sitio.actualizado}>{new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
-    </div>
-  </footer>
+  <Pie />
 
   <Diagnostico flotante />
 </Base>
@@ -256,7 +247,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
     }
     flotante.hidden = visibles.size > 0;
   });
-  document.querySelectorAll('main .prueba, #formulario').forEach(el => observador.observe(el));
+  document.querySelectorAll('main .prueba, #formulario, .pie').forEach(el => observador.observe(el));
 
   // Los videos arrancan sin sonido al llegar a ellos y se detienen al salir. Se descargan recién entonces.
   // Si la persona pausa uno, no se vuelve a reproducir solo. Con «reducir movimiento» no arrancan solos.
