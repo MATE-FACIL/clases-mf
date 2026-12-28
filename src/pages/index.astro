@@ -56,18 +56,20 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
         </div>
         <form id="formulario" class="ficha" action={`https://wa.me/${sitio.whatsapp}`} method="get" aria-labelledby="t-form">
           <h2 id="t-form">Consulta por clases</h2>
-          <label>Nombre del padre de familia <input id="f-nombre" autocomplete="name" maxlength="80" required /></label>
-          <label>Teléfono <input id="f-telefono" type="tel" autocomplete="tel" maxlength="24" required /></label>
-          <label>Alumno(a) <input id="f-alumno" maxlength="80" required /></label>
-          <label>Distrito <input id="f-distrito" maxlength="80" /></label>
-          <label>Colegio <input id="f-colegio" maxlength="100" /></label>
-          <label>Nivel
-            <select id="f-nivel" required>
-              <option value="">Elige un nivel</option>
-              {servicios.map((s) => <option>{s.corto}</option>)}
-            </select>
-          </label>
-          <label>Mensaje <textarea name="text" id="f-mensaje" rows="2" maxlength="500"></textarea></label>
+          <div class="campos">
+            <label class="nombre">Nombre del padre de familia <input id="f-nombre" autocomplete="name" maxlength="80" required /></label>
+            <label class="nombre">Alumno(a) <input id="f-alumno" maxlength="80" required /></label>
+            <label>Teléfono <input id="f-telefono" type="tel" autocomplete="tel" maxlength="24" required /></label>
+            <label>Nivel
+              <select id="f-nivel" required>
+                <option value="">Elige un nivel</option>
+                {servicios.map((s) => <option>{s.corto}</option>)}
+              </select>
+            </label>
+            <label>Distrito <input id="f-distrito" maxlength="80" /></label>
+            <label>Colegio <input id="f-colegio" maxlength="100" /></label>
+            <label class="ancho">Mensaje <textarea name="text" id="f-mensaje" rows="2" maxlength="500"></textarea></label>
+          </div>
           <button class="btn" type="submit"><WhatsApp /> Continuar en WhatsApp</button>
           <p class="nota">Se abre WhatsApp con el mensaje listo. Esta página no guarda tus datos.</p>
         </form>

@@ -43,13 +43,13 @@ a { color: var(--morado); text-underline-offset: .2em; }
   background-size: 32px 32px;
 }
 .hero::before, .contacto::before { content: ''; position: absolute; inset: 0; mask-image: linear-gradient(90deg, #0008, #0004 30%, black); }
-.hero__fila { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 33vw, 26rem); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-block: clamp(2rem, 3vw, 3rem) clamp(4rem, 5.8vw, 6rem); }
+.hero__fila { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(26rem, 43vw, 34.5rem); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-block: clamp(2rem, 3vw, 3rem) clamp(4rem, 5.8vw, 6rem); }
 .vivo { display: inline-flex; align-items: center; gap: .55rem; background: #eae0ff; border: 1px solid #deceff; border-radius: 2rem; color: #5e26c8; padding: .36rem .95rem; font-size: .94rem; font-weight: 850; }
-.hero h1 { margin: 1.2rem 0 1.6rem; font-size: clamp(2.3rem, 5.32vw, 4.12rem); line-height: 1.04; text-wrap: initial; }
+.hero h1 { margin: 1.2rem 0 1.6rem; font-size: clamp(2.3rem, 4.55vw, 4.12rem); line-height: 1.04; text-wrap: initial; }
 .hero h1 span, .resumen h2 span { position: relative; color: var(--morado); }
 .hero h1 svg { position: absolute; width: 100%; height: .3em; left: 0; bottom: -.13em; color: var(--amarillo); }
 .bajada { color: #504665; font-size: clamp(1.1rem, 1.65vw, 1.32rem); font-weight: 600; line-height: 1.48; max-width: 26em; text-wrap: balance; }
-.hero__apoyo { display: grid; grid-template-columns: minmax(0, 1fr) clamp(11rem, 21vw, 17rem); gap: 1.5rem; align-items: center; }
+.hero__apoyo { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9rem, 17vw, 14.5rem); gap: 1.5rem; align-items: center; }
 .hero .secundario { margin-top: 1.6rem; }
 .secundario { background: #ffffffa8; color: var(--morado); border: 1.5px solid #aa87ef; }
 .secundario:hover { background: white; }
@@ -139,8 +139,13 @@ tbody th { font-weight: 600; } abbr { text-decoration: none; }
 
 .contacto__fila { position: relative; padding-block: clamp(3rem, 7vw, 5rem); }
 .contacto__fila > div p { margin: 1rem 0 1.8rem; max-width: 38em; }
-.ficha { display: grid; gap: .6rem; padding: 1.6rem; text-align: left; background: white; border-radius: 1.5rem; box-shadow: 0 16px 36px #27194412; }
-.ficha h2 { font-size: 1.5rem; }
+.ficha { display: grid; gap: 1rem; padding: 1.8rem; text-align: left; background: white; border-radius: 1.5rem; box-shadow: 0 16px 36px #27194412; }
+.ficha h2 { font-size: 1.6rem; }
+/* Dos columnas iguales; abajo se alinean aunque una etiqueta ocupe dos líneas */
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.1rem; align-items: end; }
+.campos .ancho { grid-column: 1 / -1; }
+.campos label { font-size: .98rem; line-height: 1.3; }
+.campos input, .campos select { height: 2.9rem; }
 label { display: grid; gap: .35rem; font-weight: 750; }
 input, select, textarea { width: 100%; font: 500 1.0625rem/1.4 var(--texto); color: var(--noche); padding: .48rem .8rem; border: 1.5px solid #8a749c; border-radius: .5rem; background: var(--blanco); }
 textarea { resize: vertical; }
@@ -194,6 +199,8 @@ textarea { resize: vertical; }
 @media (max-width: 560px) {
   .listas, .pasos { grid-template-columns: 1fr; }
   .hoja, .ficha { padding: 1.5rem 1rem; }
+  .campos { gap: .8rem .75rem; }
+  .campos .nombre { grid-column: 1 / -1; }
   dl div { grid-template-columns: 1fr; gap: 0; }
   .contacto .btn, .servicio .btn { width: 100%; padding-inline: .7rem; }
 }
