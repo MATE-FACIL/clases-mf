@@ -21,15 +21,23 @@ BOTTOM RIGHT: professional Peruvian male math teacher in early thirties with tri
 
 A professional photographic diptych for an online Peruvian math school, two independent wide horizontal lifestyle photos stacked vertically edge to edge, each occupying exactly half of one SQUARE 1:1 canvas. Zero borders, no gutter. TOP half is a 2:1 landscape photo: A friendly 32-year-old Peruvian woman teacher with curly black hair down in a royal violet #6C32D9 blouse teaching mathematics remotely to an open laptop. She is smiling toward her laptop gesturing with a yellow marker in front of a whiteboard with a single clean right triangle sketch and small algebraic notes, home office with warm natural sunlight, lilac and golden yellow accents. Bottom HALF is a different 2:1 landscape photo: Peruvian father with short black hair, wearing deep purple #452778 pullover, and his 10-year-old son in a golden yellow #ffca29 tee both seated at dining table happily focused on the same laptop together at home with open purple math notebook. Light lavender wall, soft plants in background. Put both faces near center of lower photo. Both scenes are visually distinct, warm and candid editorial photographs, Latin American people with natural skin tones, subtle imperfections, eye level 50mm lens, beautiful soft window light, gentle bokeh. No banners, lettering, logos, collage effects or added graphics. No visible laptop screens.
 
+## Iconos del pie y de recuperación escolar
+
+`public/iconos.webp` tiene nueve celdas de 256 × 256 px, modeladas en 3D con Three.js con los colores de `niveles.webp`. Por filas: casa, escalones, laptop; cuaderno, prueba, calculadora; colegio, calendario, sol.
+
+## Audio de los videos
+
+`terreno-secundaria-sonido.mp4` y `area-universidad-sonido.mp4` llevan música y efectos sintetizados para esos videos, sin muestras de terceros. Si se cambia un video, usar otro nombre de archivo: el navegador guarda el anterior hasta 7 días.
+
 ## Versiones anteriores en 3D
 
-Se conservan como recursos históricos. La portada, las tarjetas y la imagen para redes actuales emplean las escenas anteriores.
+La portada, las tarjetas y la imagen para redes actuales emplean las escenas anteriores.
 
 Los dos originales se crearon con el generador de imágenes integrado de Codex, con transparencia. Se exportaron a WebP con Sharp, conservando el canal alfa.
 
 ### Calculadora de la portada anterior
 
-Se conserva en `public/calculadora-540.webp` y `public/calculadora-1000.webp`.
+La sección de recuperación escolar usa `public/calculadora-540.webp`. Se conserva también `public/calculadora-1000.webp`.
 
 ### Instrucción de generación
 
@@ -37,7 +45,7 @@ Use case: stylized-concept. Transparent cutout hero illustration for a polished 
 
 ### Iconos anteriores de niveles y preguntas
 
-En `public/niveles.webp` hay seis celdas de 256 × 256 px. Cinco se usan en el pie de página (`src/components/Pie.astro`).
+En `public/niveles.webp` hay seis celdas de 256 × 256 px. Las seis se usan en el pie de página (`src/components/Pie.astro`).
 
 ### Instrucción de generación
 

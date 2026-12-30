@@ -1,5 +1,5 @@
 // Versiones en texto plano para asistentes de IA (GEO), generadas desde sitio.ts.
-import { faqs, ib, pasos, resumen, servicios, sitio } from './sitio';
+import { faqs, ib, pasos, recuperacion, resumen, servicios, sitio } from './sitio';
 
 const lista = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n');
 
@@ -20,6 +20,7 @@ ${servicios.map((s) => `- [${s.titulo}](${sitio.url}/#${s.id}): ${s.respuesta}`)
 
 ## Información
 
+- [Recuperación escolar y reforzamiento vacacional](${sitio.url}/#recuperacion): ${recuperacion.texto}
 - [Hacer diagnóstico gratuito](${sitio.diagnosticoUrl})
 - [Cómo empezar](${sitio.url}/#como-empezar): ${pasos.map((p) => p.titulo.toLowerCase()).join(', ')}.
 - [Preguntas frecuentes](${sitio.url}/#preguntas): modalidad, precio, nivel, IB y admisión.
@@ -76,6 +77,12 @@ ${ib.nota}
 
 [Matemáticas del Programa del Diploma](https://ibo.org/programmes/diploma-programme/curriculum/mathematics/)
 ` : ''}`).join('\n')}
+## [Recuperación escolar y reforzamiento vacacional](${sitio.url}/#recuperacion)
+
+${recuperacion.texto}
+
+${lista(recuperacion.casos.map((c) => `${c.titulo}: ${c.texto}`))}
+
 ## Cómo empezar
 
 ${pasos.map((p, i) => `${i + 1}. ${p.titulo}. ${p.texto}`).join('\n')}

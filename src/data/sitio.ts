@@ -11,7 +11,7 @@ export const sitio = {
   whatsappVisible: '+51 992 005 096',
   facebook: 'https://www.facebook.com/mimatefacilperu',
   tiktok: 'https://www.tiktok.com/@mate_facil',
-  actualizado: '2026-12-28',
+  actualizado: '2026-12-30',
   titulo: 'Clases particulares de matemáticas online | Mate Fácil',
   descripcion:
     'Clases de matemáticas online en vivo para primaria, secundaria, admisión, IB y universidad. Haz tu diagnóstico gratuito en Mate Fácil Academy.',
@@ -24,6 +24,18 @@ export const wa = (texto = 'Hola, vengo de la web de clases de Mate Fácil y qui
 
 export const resumen =
   'Mate Fácil Academy ofrece clases particulares de matemáticas online y en vivo para primaria, secundaria, preuniversitario, Bachillerato Internacional y universidad. El diagnóstico gratuito permite adaptar el plan de clases a cada estudiante.';
+
+// Aviso bajo la portada. `icono` es la celda de public/iconos.webp (3 × 3 dibujos).
+export const recuperacion = {
+  titulo: '¿Matemática es lo único que te falta para cerrar el año?',
+  texto: 'Identificamos los temas que necesitas reforzar y te ayudamos a preparar tu examen de recuperación con clases online en vivo.',
+  casos: [
+    { titulo: 'Recuperación escolar', texto: 'Repasa los temas de tu examen y practica con un profesor.', icono: '50% 100%' },
+    { titulo: 'Reforzamiento vacacional', texto: 'Ponte al día en vacaciones y empieza el siguiente grado con mejores bases.', icono: '100% 100%' },
+  ],
+  mensaje: 'Hola, quiero información sobre las clases de recuperación y reforzamiento vacacional de matemáticas.',
+  boton: 'Consultar por recuperación',
+};
 
 export type Figura = 'fraccion' | 'terreno' | 'tanque' | 'cubica' | 'area';
 
@@ -89,11 +101,11 @@ export const servicios: Servicio[] = [
       figura: 'terreno',
       alt: 'Rectángulo de ancho x y largo x más 3, con área de 40 metros cuadrados',
       video: {
-        archivo: '/videos/terreno-secundaria.mp4',
+        archivo: '/videos/terreno-secundaria-sonido.mp4',
         portada: '/videos/terreno-secundaria.webp',
         titulo: '¿Cuánto mide cada lado del terreno?',
         descripcion: 'Planteamos y factorizamos la ecuación del área para hallar los lados de 5 y 8 metros.',
-        segundos: 25, fecha: '2026-12-28', ancho: 640, alto: 800,
+        segundos: 25, fecha: '2026-12-30', ancho: 640, alto: 800,
       },
     },
     mensaje: 'Hola, quiero información sobre las clases de matemáticas para secundaria.',
@@ -170,11 +182,11 @@ export const servicios: Servicio[] = [
       figura: 'area',
       alt: 'Región sombreada entre la parábola y = x² y la recta y = x + 2, de x = −1 a x = 2',
       video: {
-        archivo: '/videos/area-universidad.mp4',
+        archivo: '/videos/area-universidad-sonido.mp4',
         portada: '/videos/area-universidad.webp',
         titulo: 'Área entre una recta y una parábola',
         descripcion: 'Hallamos las intersecciones e integramos la diferencia de las funciones entre −1 y 2.',
-        segundos: 25, fecha: '2026-12-28', ancho: 640, alto: 800,
+        segundos: 25, fecha: '2026-12-30', ancho: 640, alto: 800,
       },
     },
     mensaje: 'Hola, quiero información sobre las clases de matemáticas para universitarios.',
@@ -209,6 +221,7 @@ export const faqs = [
   { id: 'modalidad', p: '¿Las clases son online o presenciales?', r: 'Las clases son online y en vivo, con un profesor. No son videos grabados: el alumno pregunta y resuelve durante la sesión. Solo necesita internet y una computadora, tablet o laptop.' },
   { id: 'precio', p: '¿Cuánto cuestan las clases particulares de matemáticas?', r: 'El precio depende del nivel, la cantidad de clases y la frecuencia. Escríbenos por WhatsApp con esos datos y te enviamos el precio antes de que tomes una decisión.' },
   { id: 'diagnostico', p: '¿Cómo sé en qué nivel está mi hijo?', r: 'Empezamos con un diagnóstico gratuito que ubica al alumno en uno de cuatro niveles: Prebásico, Básico, Intermedio o Avanzado. El plan parte de ese resultado, aunque no coincida con su grado.' },
+  { id: 'examen-recuperacion', p: '¿Ayudan a preparar el examen de recuperación de matemática?', r: 'Sí. Identificamos los temas que necesitas reforzar y preparamos el examen con clases online en vivo. Escríbenos con la fecha de tu examen y los temas que te dio el colegio, y te diremos si hay horario disponible.' },
   { id: 'ib-aa-ai', p: '¿Qué diferencia hay entre IB Matemáticas AA y AI?', r: 'Análisis y Enfoques (AA) da más peso al álgebra, la demostración y el cálculo. Aplicaciones e Interpretación (AI) da más peso a la modelización, la estadística y la tecnología. Ambos se ofrecen en Nivel Medio (SL) y Nivel Superior (HL). Antes de elegir, revisa qué pide la universidad a la que quieres postular.' },
   { id: 'evaluacion-interna', p: '¿Ayudan con la evaluación interna (IA) del IB?', r: 'Sí, con orientación: elegir un tema viable, revisar la matemática y entender los criterios. No escribimos el trabajo, porque el IB exige que sea del propio alumno.' },
   { id: 'examenes', p: 'Tengo un examen en pocos días, ¿me pueden ayudar?', r: 'Escríbenos con la fecha, los temas y, si la tienes, una práctica anterior. Te diremos si hay horario disponible y qué es realista repasar en ese tiempo.' },

@@ -1,0 +1,49 @@
+---
+import Diagnostico from './Diagnostico.astro';
+import WhatsApp from './WhatsApp.astro';
+import { recuperacion as r, wa } from '../data/sitio';
+---
+<section id="recuperacion" class="contenedor" aria-labelledby="t-recuperacion">
+  <div class="aviso">
+    <div>
+      <h2 id="t-recuperacion">{r.titulo}</h2>
+      <p class="texto">{r.texto}</p>
+      <ul>
+        {r.casos.map((c) => (
+          <li><span class="dibujo" style={`--pos: ${c.icono}`} aria-hidden="true"></span><div><h3>{c.titulo}</h3><p>{c.texto}</p></div></li>
+        ))}
+      </ul>
+      <div class="acciones">
+        <Diagnostico />
+        <a class="btn consulta" href={wa(r.mensaje)}><WhatsApp /> {r.boton}</a>
+      </div>
+    </div>
+    <img src="/calculadora-540.webp" alt="" width="540" height="505" loading="lazy" />
+  </div>
+</section>
+
+<style>
+  section { padding-top: clamp(1.2rem, 3vw, 2.2rem); }
+  .aviso { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 27vw, 21rem); align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.5rem, 3.4vw, 2.8rem); border-radius: 2rem; background: linear-gradient(120deg, #fff6dc, #ffe08a); }
+  h2 { max-width: 17em; font-size: clamp(1.7rem, 3.1vw, 2.45rem); }
+  .texto { margin-top: .8rem; max-width: 36em; font-size: 1.13rem; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.8rem; margin-top: 1.4rem; list-style: none; }
+  li { display: flex; gap: .9rem; align-items: flex-start; }
+  li p { margin-top: .2rem; line-height: 1.45; }
+  .dibujo { flex: none; width: 4rem; aspect-ratio: 1; background: url("/iconos.webp") var(--pos) / 300% 300% no-repeat; }
+  .acciones { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .9rem; margin-top: 1.6rem; }
+  .acciones :global(.prueba) { margin: 0; justify-items: start; text-align: left; }
+  .acciones :global(.prueba .btn) { background: var(--morado); color: white; }
+  .acciones :global(.prueba .btn:hover) { background: #5322b7; }
+  .consulta { background: #087d50; }
+  .consulta:hover { background: #056441; }
+  img { width: 100%; height: auto; }
+
+  @media (max-width: 1020px) { ul { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .aviso { grid-template-columns: minmax(0, 1fr); border-radius: 1.5rem; }
+    img { order: -1; width: 9.5rem; margin-inline: auto; }
+    .acciones :global(.prueba) { justify-items: stretch; text-align: center; }
+    .acciones { display: grid; }
+  }
+</style>

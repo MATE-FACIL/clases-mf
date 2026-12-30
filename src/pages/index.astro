@@ -3,6 +3,7 @@ import Diagnostico from '../components/Diagnostico.astro';
 import Base from '../layouts/Base.astro';
 import Flecha from '../components/Flecha.astro';
 import Pie from '../components/Pie.astro';
+import Recuperacion from '../components/Recuperacion.astro';
 import WhatsApp from '../components/WhatsApp.astro';
 import Figura from '../components/Figura.astro';
 import { esquema } from '../data/esquema';
@@ -68,6 +69,8 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
       </div>
       <svg class="onda" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 5Q320 65 760 30T1440 19V51H0Z"/></svg>
     </section>
+
+    <Recuperacion />
 
     <section id="niveles" class="contenedor resumen" aria-labelledby="que-es">
       <h2 id="que-es">Elige tu <span>nivel</span></h2>
