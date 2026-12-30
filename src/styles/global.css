@@ -20,6 +20,15 @@ a { color: var(--morado); text-underline-offset: .2em; }
 .saltar:focus { top: .5rem; }
 .nota { font-size: .92rem; color: var(--tenue); }
 
+/* Barra de desplazamiento: pastilla morada sobre lila. Solo con ratón; en celulares y tabletas se queda la del sistema. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 15px; height: 15px; }
+  ::-webkit-scrollbar-track { background: var(--lila); border-left: 1px solid var(--cuadricula); }
+  ::-webkit-scrollbar-thumb { min-height: 44px; border: 3px solid transparent; border-radius: 99px; background: var(--morado) padding-box; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: #5322b7; }
+  /* Firefox. Va aparte porque en Chrome y Edge scrollbar-color anula el diseño de arriba. */
+  @supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--morado) var(--lila); } }
+}
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.5rem; padding: .8rem 1.55rem; border: 0; border-radius: 2rem; background: var(--morado); color: white; font: 850 1.06rem/1.2 var(--texto); text-decoration: none; text-align: center; cursor: pointer; transition: transform .2s, background .2s; }
 .btn:hover { background: #5322b7; transform: translateY(-2px); }
