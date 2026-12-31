@@ -1,5 +1,5 @@
-// Versiones en texto plano para asistentes de IA (GEO), generadas desde sitio.ts.
-import { casos, clase, horas, pre, preguntas, universidades } from './preuniversitario';
+// Versiones en texto plano para asistentes de IA (GEO), generadas desde los datos de cada página.
+import { casos, clase, ejercicio, horas, padres, pre, preguntas, resumenPre, universidades, video } from './preuniversitario';
 import { faqs, ib, pasos, recuperacion, resumen, servicios, sitio } from './sitio';
 
 const lista = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n');
@@ -87,25 +87,10 @@ ${lista(recuperacion.casos.map((c) => `${c.titulo}: ${c.texto}`))}
 
 ## [Matemática preuniversitaria](${pre.url})
 
-${pre.descripcion}
+${resumenPre}
 
-${casos.map((c) => `[${c.titulo}](${pre.url}#caso-${c.id}). ${c.intro}\n${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}`).join('\n\n')}
-
-[Horas de referencia](${pre.url}#horas)
-
-${casos.map((c) => `### ${c.titulo}\n${lista(horas.planes.map((p) => `${p.cantidad} horas${p.cantidad === 16 ? ' o más' : ''} — ${p[c.id].titulo}. ${p[c.id].texto}`))}`).join('\n\n')}
-
-### [${clase.titulo}](${pre.url}#clase)
-
-${clase.texto}
-
-${clase.problema}
-${lista(clase.pasos.map((p) => p.texto))}
-${clase.variante}
-
-Universidades: ${universidades.nombres.join(', ')} ${universidades.resto}. Temas: ${universidades.temas.join(', ').toLowerCase()}.
-
-${preguntas.map((f) => `### ${f.p}\n\n${f.r}`).join('\n\n')}
+${lista(casos.map((c) => `[${c.titulo}](${pre.url}#caso-${c.id}): ${c.intro}`))}
+- [Versión completa en texto](${pre.url}llms-full.txt)
 
 ## Cómo empezar
 
@@ -114,4 +99,98 @@ ${pasos.map((p, i) => `${i + 1}. ${p.titulo}. ${p.texto}`).join('\n')}
 ## Preguntas frecuentes
 
 ${faqs.map((f) => `### [${f.p}](${sitio.url}/#${f.id})\n\n${f.r}`).join('\n\n')}
+`;
+
+// pre.matefacilacademy.org
+const cantidad = (n: number) => (n === 16 ? '16 horas o más' : `${n} horas`);
+const datosPre = `- Página oficial: ${pre.url}
+- Modalidad: online, en vivo, un profesor para cada estudiante
+- Para quién: postulantes a universidades públicas y privadas del Perú
+- Universidades: ${universidades.nombres.join(', ')} ${universidades.resto}
+- Temas: ${universidades.temas.join(', ').toLowerCase()}
+- Horas de referencia: ${horas.planes.map((p) => cantidad(p.cantidad)).join(', ')}
+- Precio: según los temas y las horas; se confirma por WhatsApp antes de reservar
+- Contacto: WhatsApp ${sitio.whatsappVisible} (https://wa.me/${sitio.whatsapp})
+- Idioma: español
+- Actualizado: ${sitio.actualizado}`;
+const tituloPre = 'Mate Fácil Academy: clases de matemática preuniversitaria';
+
+export const llmsPre = () => `# ${tituloPre}
+
+> ${resumenPre}
+
+${datosPre}
+
+## Qué puedes trabajar
+
+${lista(casos.map((c) => `[${c.titulo}](${pre.url}#caso-${c.id}): ${c.intro}`))}
+- [Horas de clase](${pre.url}#horas): ${horas.texto}
+- [Cómo es una clase](${pre.url}#clase): ${clase.texto}
+- [Ejercicio de admisión resuelto](${pre.url}#ejercicio): ${ejercicio.enunciado}
+- [Información para padres](${pre.url}#padres): ${padres.texto}
+
+## Preguntas frecuentes
+
+${lista(preguntas.map((f) => `[${f.p}](${pre.url}#${f.id}): ${f.r}`))}
+
+## Versión completa
+
+- [Todo el contenido en texto](${pre.url}llms-full.txt)
+
+## Optional
+
+- [Clases de matemáticas para todos los niveles](${sitio.url}/)
+- [Sitio principal de la academia](${sitio.academiaUrl})
+- [Zona Mate, práctica gratuita](${sitio.zonaMateUrl})
+`;
+
+export const llmsPreCompleto = () => `# ${tituloPre}
+
+> ${resumenPre}
+
+${datosPre}
+
+${casos.map((c) => `## [${c.titulo}](${pre.url}#caso-${c.id})
+
+${c.pregunta} ${c.intro}
+
+${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}
+
+Horas de referencia:
+${lista(horas.planes.map((p) => `${cantidad(p.cantidad)}, ${p[c.id].titulo.toLowerCase()}. ${p[c.id].texto}`))}`).join('\n\n')}
+
+## [${horas.titulo}](${pre.url}#horas)
+
+${horas.texto}
+
+## [${ejercicio.titulo}](${pre.url}#ejercicio)
+
+Problema: ${ejercicio.enunciado}
+Respuesta: ${ejercicio.opciones.find((o) => o.correcta)!.texto}. ${ejercicio.explicacion}
+Video: [${video.titulo}](${sitio.preUrl}${video.archivo}). ${video.descripcion}
+
+## [${clase.titulo}](${pre.url}#clase)
+
+${clase.texto}
+
+Problema: ${clase.problema}
+${clase.pasos.map((p, i) => `${i + 1}. ${p.titulo}. ${p.texto}`).join('\n')}
+Respuesta de la variante: ${clase.variante}
+
+## [${universidades.titulo}](${pre.url}#universidades)
+
+${universidades.texto}
+
+Universidades: ${universidades.nombres.join(', ')} ${universidades.resto}.
+Temas: ${universidades.temas.join(', ').toLowerCase()}.
+
+## [${padres.titulo}](${pre.url}#padres)
+
+${padres.texto}
+
+## Preguntas frecuentes
+
+${preguntas.map((f) => `### [${f.p}](${pre.url}#${f.id})\n\n${f.r}`).join('\n\n')}
+
+Mate Fácil Academy no está afiliada a las universidades mencionadas ni representa a ninguna de ellas.
 `;

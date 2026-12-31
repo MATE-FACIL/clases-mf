@@ -150,7 +150,12 @@ export const padres = {
   mensaje: 'Hola, mi hijo está preparando su examen de admisión. Quisiera consultar por clases individuales de matemática.',
 };
 
+// Respuesta directa para buscadores y asistentes de IA: se ve en la página y abre llms.txt.
+export const resumenPre =
+  'Son clases particulares de matemática online y en vivo, con un profesor para cada estudiante. Preparan para el examen de admisión de las universidades públicas y privadas del Perú: puedes recuperar la base desde cero o reforzar lo que ves en tu academia.';
+
 export const preguntas = [
+  { id: 'como-son', p: '¿Cómo son las clases preuniversitarias de Mate Fácil?', r: resumenPre },
   { id: 'desde-cero', p: '¿Puedo empezar desde cero?', r: 'Sí. Empezamos con los conocimientos que necesitas recuperar, aunque correspondan a cursos del colegio, y avanzamos hacia preguntas de admisión.' },
   { id: 'mi-academia', p: '¿Tengo que dejar mi academia?', r: 'No. Coordinamos el refuerzo individual según tu horario y los temas que estés viendo. Comparte tu guía o los ejercicios que quedaron pendientes para aprovechar mejor la clase.' },
   { id: 'universidades-pre', p: '¿Para qué universidades preparan?', r: 'Para todas las universidades públicas y privadas del Perú. Indícanos a cuál postulas y qué modalidad de admisión elegiste.' },
@@ -173,9 +178,10 @@ export const esquemaPre = {
   '@graph': [
     ...comunes(sitio.preUrl, 'Preuniversitario Mate Fácil Academy'),
     {
-      '@type': 'WebPage', '@id': pagina, url, name: pre.titulo, description: pre.descripcion, inLanguage: 'es-PE',
+      '@type': 'WebPage', '@id': pagina, url, name: pre.titulo, description: pre.descripcion, abstract: resumenPre, inLanguage: 'es-PE',
       dateModified: sitio.actualizado, isPartOf: { '@id': `${url}#web` }, publisher: { '@id': org },
       breadcrumb: { '@id': `${url}#ruta` }, mainEntity: { '@id': `${url}#servicio` },
+      about: ['Examen de admisión', ...universidades.temas].map((name) => ({ '@type': 'Thing', name })),
       primaryImageOfPage: { '@type': 'ImageObject', url: sitio.preUrl + pre.imagen, width: 1200, height: 630, description: pre.imagenAlt },
     },
     {
@@ -194,7 +200,7 @@ export const esquemaPre = {
     },
     {
       '@type': 'VideoObject', '@id': `${url}#video`, name: video.titulo, description: video.descripcion, inLanguage: 'es-PE',
-      contentUrl: sitio.url + video.archivo, thumbnailUrl: sitio.url + video.portada, uploadDate: `${video.fecha}T00:00:00-05:00`,
+      contentUrl: sitio.preUrl + video.archivo, thumbnailUrl: sitio.preUrl + video.portada, uploadDate: `${video.fecha}T00:00:00-05:00`,
       duration: `PT${Math.round(video.segundos)}S`, width: video.ancho, height: video.alto, isPartOf: { '@id': pagina }, publisher: { '@id': org },
     },
     {

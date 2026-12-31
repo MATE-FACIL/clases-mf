@@ -13,13 +13,13 @@
     { "pattern": "pre.matefacilacademy.org", "custom_domain": true }
   ],
   // Sitio estático: Cloudflare sirve los archivos sin gastar requests. Cabeceras en public/_headers.
-  // El Worker solo atiende la raíz (elige la página según el dominio), la dirección anterior
-  // /preuniversitario y los videos, para que se reproduzcan en Safari (ver worker/index.js).
+  // El Worker solo atiende lo que cambia según el dominio (la raíz y los archivos para buscadores
+  // y asistentes de IA), la dirección anterior /preuniversitario y los videos, para que se reproduzcan en Safari (ver worker/index.js).
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/preuniversitario", "/videos/*"],
+    "run_worker_first": ["/", "/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/preuniversitario", "/videos/*"],
     "not_found_handling": "404-page"
   }
 }

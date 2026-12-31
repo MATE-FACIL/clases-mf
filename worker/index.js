@@ -3,8 +3,9 @@ import { sitio } from '../src/data/sitio.ts';
 /**
  * Solo atiende las rutas de run_worker_first (wrangler.jsonc); el resto lo sirve Cloudflare directo.
  *
- * Los dos dominios comparten archivos: pre.matefacilacademy.org muestra en su raíz la página
- * /preuniversitario, y esa ruta redirige allí por los enlaces ya compartidos.
+ * Los dos dominios comparten archivos: la portada, robots.txt, sitemap.xml y los llms de
+ * pre.matefacilacademy.org están en /preuniversitario. Esa ruta redirige al subdominio por los
+ * enlaces ya compartidos.
  *
  * Videos: los archivos estáticos de Workers ignoran la cabecera Range y responden 200 completo, pero
  * Safari (iPhone, iPad y Mac) exige respuestas parciales 206 para reproducir un video.
@@ -13,8 +14,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/preuniversitario') return Response.redirect(`${sitio.preUrl}/${url.search}`, 301);
-    if (url.pathname === '/') {
-      if (url.host === new URL(sitio.preUrl).host) url.pathname = '/preuniversitario';
+    if (!url.pathname.startsWith('/videos/')) {
+      if (url.host === new URL(sitio.preUrl).host) url.pathname = '/preuniversitario' + url.pathname.replace(/\/$/, '');
       return env.ASSETS.fetch(new Request(url, request));
     }
 

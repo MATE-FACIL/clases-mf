@@ -27,10 +27,11 @@ exige(canonical?.startsWith('https://') && canonical === meta('og:url'), 'revisa
 exige(leer('sitemap.xml').includes(`<loc>${canonical}</loc>`), 'canonical ausente del sitemap');
 exige(leer('robots.txt').includes(`Sitemap: ${canonical}sitemap.xml`), 'sitemap ausente de robots.txt');
 const pre = 'https://pre.matefacilacademy.org/';
-// Todo archivo propio citado en sitemap, datos estructurados y llms debe existir en dist/
+// Todo archivo propio citado en las páginas, sus sitemap y sus llms debe existir en dist/
 const mapa = leer('sitemap.xml');
 exige((mapa.match(/<video:video>/g) ?? []).length === esquema['@graph'].filter((n) => n['@type'] === 'VideoObject').length, 'los videos del sitemap no coinciden con los datos estructurados');
-for (const texto of [mapa, JSON.stringify(esquema), leer('llms.txt'), leer('llms-full.txt')]) {
+const textos = ['sitemap.xml', 'llms.txt', 'llms-full.txt'].flatMap((f) => [leer(f), leer(`preuniversitario/${f}`)]);
+for (const texto of [...textos, html, leer('preuniversitario.html')]) {
   for (const [, ruta] of texto.matchAll(new RegExp(`(?:${canonical}|${pre})([\\w/.-]+\\.\\w+)`, 'g'))) exige(existsSync(`dist/${ruta}`), `no existe /${ruta}`);
 }
 for (const red of ['og', 'twitter']) {
@@ -46,7 +47,7 @@ for (const pregunta of preguntas) {
   const id = new URL(pregunta.url).hash.slice(1);
   exige(ids.includes(id) && html.includes(pregunta.name) && html.includes(pregunta.acceptedAnswer.text), `revisar pregunta #${id}`);
 }
-const enLlms = (base) => ['llms.txt', 'llms-full.txt'].flatMap((f) => [...leer(f).matchAll(/\]\((https:\/\/[^/]+\/)#([\w-]+)\)/g)]).filter((m) => m[1] === base).map((m) => m[2]);
+const enLlms = (base) => textos.flatMap((t) => [...t.matchAll(/\]\((https:\/\/[^/]+\/)#([\w-]+)\)/g)]).filter((m) => m[1] === base).map((m) => m[2]);
 for (const id of enLlms(canonical)) exige(ids.includes(id), `enlace roto #${id} en llms`);
 // La CSP bloquea scripts en línea
 exige(!/<script(?![^>]*(src=|ld\+json))/.test(html), 'hay un script en línea');
@@ -61,7 +62,9 @@ for (const [nombre, direccion] of [['preuniversitario', pre]]) {
   avisa(suTitulo.length <= 60, `title de ${suTitulo.length} caracteres`);
   avisa(dato('description').length <= 160, `description de ${dato('description').length} caracteres`);
   avisa(sub.includes(`rel="canonical" href="${direccion}"`) && dato('og:url') === direccion, 'revisar canonical y og:url');
-  avisa(mapa.includes(`<loc>${direccion}</loc>`), 'ausente del sitemap');
+  avisa(leer(`${nombre}/sitemap.xml`).includes(`<loc>${direccion}</loc>`), 'ausente de su sitemap');
+  avisa(leer(`${nombre}/robots.txt`).includes(`Sitemap: ${direccion}sitemap.xml`), 'sitemap ausente de su robots.txt');
+  avisa(leer(`${nombre}/llms.txt`).includes(`${direccion}llms-full.txt`), 'llms.txt no enlaza la versión completa');
   avisa(dato('og:title') === suTitulo && dato('og:image').startsWith(direccion) && existe(new URL(dato('og:image')).pathname), 'revisar og:title y og:image');
   avisa(html.includes(`href="${direccion}"`), 'la portada no la enlaza');
   avisa(!/<script(?![^>]*(src=|ld\+json))/.test(sub), 'hay un script en línea');
