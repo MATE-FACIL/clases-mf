@@ -1,4 +1,4 @@
-import { pre } from '../data/preuniversitario';
+import { casos, pre } from '../data/preuniversitario';
 import { servicios, sitio } from '../data/sitio';
 
 const xml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -27,7 +27,7 @@ ${videos.map((v) => `    <video:video>
   <url>
     <loc>${sitio.url}${pre.ruta}</loc>
     <lastmod>${sitio.actualizado}</lastmod>
-    <image:image><image:loc>${sitio.url}/clases/preuniversitario.webp</image:loc></image:image>
+${[pre.foto, ...casos.map((c) => `/preuniversitario/${c.id}.webp`), '/preuniversitario/familia.webp'].map((i) => `    <image:image><image:loc>${sitio.url}${i}</image:loc></image:image>`).join('\n')}
   </url>
 </urlset>
 `,

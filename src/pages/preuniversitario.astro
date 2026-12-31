@@ -4,7 +4,7 @@ import Cabecera from '../components/Cabecera.astro';
 import Flecha from '../components/Flecha.astro';
 import Pie from '../components/Pie.astro';
 import WhatsApp from '../components/WhatsApp.astro';
-import { casos, cierre, clase, ejercicio, esquemaPre, horas, padres, pre, preguntas, universidades, ventajas, video } from '../data/preuniversitario';
+import { casos, cierre, clase, consultaPlan, ejercicio, esquemaPre, horas, padres, pre, preguntas, universidades, ventajas, video } from '../data/preuniversitario';
 import { sitio, wa } from '../data/sitio';
 
 // Espacio duro: «20 %» y «S/ 80» no se parten en dos líneas
@@ -25,16 +25,16 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
       <div class="contenedor hero__fila">
         <div class="hero__texto">
           <nav class="migas" aria-label="Ruta de navegación"><a href="/">Clases</a><span aria-hidden="true">/</span><span aria-current="page">Preuniversitario</span></nav>
-          <h1>¿Te falta base o <span>te quedas atrás<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16Q170 -8 411 9Q421 11 416 15Q226 5 9 22Q0 23 4 16" fill="currentColor" /></svg></span> en la academia?</h1>
+          <h1>Matemática para tu <span>examen de admisión<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16Q170 -8 411 9Q421 11 416 15Q226 5 9 22Q0 23 4 16" fill="currentColor" /></svg></span></h1>
           <div class="hero__apoyo">
             <p class="bajada">{pre.bajada}</p>
             <figure class="retrato">
-              <img class="familia" src="/clases/preuniversitario.webp" width="506" height="506" alt="Una postulante resuelve ejercicios en su cuaderno" fetchpriority="high" />
-              <figcaption>1 a 1, a tu ritmo</figcaption>
+              <img class="familia" src={pre.foto} width="620" height="620" alt="Una postulante toma apuntes durante una clase online de matemática" fetchpriority="high" />
+              <figcaption>Online en vivo · 1 a 1</figcaption>
             </figure>
           </div>
           <ul class="caminos">
-            {casos.map((c) => <li><a href={`#caso-${c.id}`}><span class="dibujo" style={c.dibujo} aria-hidden="true"></span>{c.titulo}<Flecha /></a></li>)}
+            {casos.map((c) => <li><a href={`#caso-${c.id}`} data-caso={c.id}>{c.titulo}<Flecha /></a></li>)}
           </ul>
         </div>
         <form id="formulario" class="ficha" action={`https://wa.me/${sitio.whatsapp}`} method="get" aria-labelledby="t-form">
@@ -46,9 +46,9 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
             <label class="ancho">¿Qué necesitas?
               <select id="f-caso" required>
                 <option value="">Elige una opción</option>
-                <option>Recuperar la base</option>
-                <option>Reforzar lo de mi academia</option>
-                <option>Preparar mi siguiente intento</option>
+                <option data-ruta="base">Recuperar la base</option>
+                <option data-ruta="academia">Reforzar lo de mi academia</option>
+                <option data-ruta="base">Preparar mi siguiente intento</option>
                 <option>Clases para mi hijo(a)</option>
               </select>
             </label>
@@ -62,18 +62,25 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
     </section>
 
     <ul class="contenedor ventajas" aria-label="Cómo son las clases">
-      {ventajas.map((v, i) => <li data-aparece style={`--i:${i}`}><span class="dibujo" style={v.dibujo} aria-hidden="true"></span>{v.texto}</li>)}
+      {ventajas.map((v, i) => <li data-aparece style={`--i:${i}`}><span aria-hidden="true">✓</span>{v}</li>)}
     </ul>
 
     <section id="tu-caso" class="contenedor tramo" aria-labelledby="t-caso">
       <div class="titular" data-aparece>
-        <h2 id="t-caso">¿Dónde pierdes el hilo?</h2>
-        <p>Elige lo que más se parece a tu caso y empezamos por ahí.</p>
+        <h2 id="t-caso">¿Por dónde quieres empezar?</h2>
+        <p>Elige lo que quieres practicar o consulta los planes según tu objetivo.</p>
       </div>
       <div class="casos">
         {casos.map((c, i) => (
           <article id={`caso-${c.id}`} class:list={['caso', `caso--${c.id}`]} data-aparece style={`--i:${i}`}>
-            <h3><span class="dibujo" style={c.dibujo} aria-hidden="true"></span>{c.titulo}</h3>
+            <div class="caso__inicio">
+              <img src={`/preuniversitario/${c.id}.webp`} width="620" height="620" loading="lazy" alt={c.alt} />
+              <div>
+                <h3>{c.pregunta}</h3>
+                <a class="ver-plan" href="#horas" data-caso={c.id}>Ver planes <Flecha /></a>
+              </div>
+            </div>
+            <p>{c.intro}</p>
             <ul>
               {c.dudas.map((d) => (
                 <li><a href={wa(d.mensaje)}><b>{d.titulo}</b><span>{d.texto}</span><em>{d.accion} <Flecha /></em></a></li>
@@ -89,7 +96,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
       <div class="contenedor tramo ejercicio">
         <div class="ejercicio__texto" data-aparece>
           <h2 id="t-ejercicio">{ejercicio.titulo}</h2>
-          <p>Resuélvelo antes de ver el video. Dura 45 segundos.</p>
+          <p>Elige una respuesta y luego revisa la solución en el video de 45 segundos.</p>
         </div>
         <article class="hoja" data-aparece>
           <h3 id="t-reto">Razonamiento matemático</h3>
@@ -155,8 +162,13 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
             <article class="plan" data-aparece style={`--i:${i}`}>
               <p class="plan__horas"><b>{p.cantidad}</b> {p.cantidad === 16 ? 'horas o más' : 'horas'}</p>
               <div class="celdas" aria-hidden="true">{Array.from({ length: p.cantidad }, (_, n) => <i style={`--n:${n}`}></i>)}</div>
-              {(['base', 'academia'] as const).map((c) => <div class={`para-${c}`}><h3>{p[c].titulo}</h3><p>{p[c].texto}</p></div>)}
-              <a class="btn" href={wa(p.mensaje)}>{p.boton}</a>
+              {casos.map(({ id }) => (
+                <div class={`para-${id}`}>
+                  <h3>{p[id].titulo}</h3>
+                  <p>{p[id].texto}</p>
+                  <a class="btn" href={wa(consultaPlan(p, id))}>{p.boton}</a>
+                </div>
+              ))}
             </article>
           ))}
         </div>
@@ -178,7 +190,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
 
     <section id="padres" class="contenedor" aria-labelledby="t-padres">
       <div class="padres" data-aparece>
-        <img src="/clases/padre-e-hijo.webp" width="1254" height="623" alt="Un padre y su hijo revisan una clase en la laptop" loading="lazy" />
+        <img src="/preuniversitario/familia.webp" width="620" height="620" alt="Una madre y su hijo revisan juntos su preparación para el examen de admisión" loading="lazy" />
         <div>
           <h2 id="t-padres">{padres.titulo}</h2>
           <p>{padres.texto}</p>
@@ -190,7 +202,6 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
     <section id="preguntas" class="contenedor bloque preguntas" aria-labelledby="t-preguntas">
       <div data-aparece>
         <h2 id="t-preguntas">Antes de empezar</h2>
-        <img src="/clases/docente.webp" alt="Profesor en una videollamada" width="506" height="506" loading="lazy" />
       </div>
       <div data-aparece style="--i:1">{preguntas.map((f) => <details id={f.id}><summary><h3>{f.p}</h3></summary><p>{f.r}</p></details>)}</div>
     </section>
@@ -202,7 +213,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
           <p>{cierre.texto}</p>
           <a class="btn" href={wa(cierre.mensaje)}><WhatsApp /> {cierre.boton}</a>
         </div>
-        <img data-aparece style="--i:1" src="/calculadora-540.webp" alt="" width="540" height="505" loading="lazy" />
+        <img data-aparece style="--i:1" src="/clases/preuniversitario.webp" alt="Una postulante resuelve una pregunta de su guía" width="506" height="506" loading="lazy" />
       </div>
     </section>
   </main>
@@ -228,7 +239,45 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
       'Necesito: ' + valor('f-caso'),
       'Tema que más me cuesta: ' + valor('f-mensaje'),
     ].join('\n');
+    clicWhatsApp('formulario', necesidad.selectedOptions[0].dataset.ruta || 'familia');
     location.href = `${form.action}?text=${encodeURIComponent(texto)}`;
+  });
+
+  // La elección acompaña al estudiante desde la portada hasta la consulta.
+  const necesidad = document.querySelector<HTMLSelectElement>('#f-caso')!;
+  const rutas = document.querySelectorAll<HTMLInputElement>('.elige input');
+  function elegir(id?: string) {
+    const ruta = Array.from(rutas).find((radio) => radio.value === id);
+    if (!ruta) return;
+    ruta.checked = true;
+    if (!necesidad.value || (necesidad.selectedOptions[0].dataset.ruta && necesidad.selectedOptions[0].dataset.ruta !== id)) {
+      necesidad.selectedIndex = Array.from(necesidad.options).findIndex((opcion) => opcion.dataset.ruta === id);
+    }
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-caso]').forEach((enlace) => {
+    enlace.addEventListener('click', () => elegir(enlace.dataset.caso));
+  });
+  rutas.forEach((radio) => radio.addEventListener('change', () => elegir(radio.value)));
+  necesidad.addEventListener('change', () => elegir(necesidad.selectedOptions[0].dataset.ruta));
+  const leerRuta = () => {
+    if (location.hash.startsWith('#caso-')) elegir(location.hash.slice(6));
+  };
+  window.addEventListener('hashchange', leerRuta);
+  leerRuta();
+
+  // Solo se registra la intención de abrir el chat, nunca el contenido del formulario.
+  function clicWhatsApp(boton: string, recorrido: string) {
+    window.dispatchEvent(new CustomEvent('mf:whatsapp', {
+      detail: { pagina: 'preuniversitario', boton, recorrido },
+    }));
+  }
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((enlace) => {
+    enlace.addEventListener('click', () => {
+      const caso = enlace.closest('.caso')?.id.replace('caso-', '');
+      const plan = enlace.closest('.plan') ? document.querySelector<HTMLInputElement>('.elige input:checked')?.value : undefined;
+      const etiqueta = enlace.querySelector('em')?.textContent || enlace.textContent || enlace.getAttribute('aria-label');
+      clicWhatsApp(etiqueta?.trim() || 'WhatsApp', caso || plan || 'general');
+    });
   });
 
   // Ejercicio: comenta la respuesta elegida y abre la explicación
@@ -251,40 +300,41 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
     }
     flotante.hidden = visibles.size > 0;
   });
-  document.querySelectorAll('#formulario, main .btn, .pie').forEach((el) => vigia.observe(el));
+  document.querySelectorAll('#formulario, #tu-caso, main .btn, .pie').forEach((el) => vigia.observe(el));
 </script>
 
 <style>
-  /* Dibujos de las hojas iconos.webp y niveles.webp */
-  .dibujo { flex: none; display: block; aspect-ratio: 1; }
   .tramo { padding-block: clamp(3rem, 6.5vw, 5.5rem); }
   .titular p { margin-top: .8rem; max-width: 38em; font-size: 1.13rem; }
 
   /* Portada */
   .migas { display: flex; gap: .55rem; font-weight: 700; font-size: .96rem; color: #d9cdf2; }
   .migas a { color: white; }
-  .hero__texto h1 { margin-top: .8rem; line-height: 1.16; }
+  .hero__texto h1 { font-size: clamp(2rem, 4.12vw, 3.55rem); margin-top: .8rem; line-height: 1.16; }
   .hero h1 span { white-space: nowrap; }
   .retrato { position: relative; margin: 0; }
   .retrato .familia { aspect-ratio: 1; object-position: 60% center; }
   .retrato figcaption { position: absolute; left: -1.1rem; bottom: 1rem; padding: .5rem .95rem; border-radius: .8rem; background: white; color: var(--morado); font-weight: 850; font-size: .95rem; line-height: 1.2; box-shadow: 0 8px 22px #24183f40; }
   .caminos { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; margin-top: 1.7rem; }
-  .caminos a { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .45rem 1.2rem .45rem .7rem; border-radius: 1.1rem; background: #ffffff1a; box-shadow: inset 0 0 0 1.5px #ffffff59; color: white; font-weight: 800; text-decoration: none; transition: background .2s, color .2s; }
+  .caminos a { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .55rem 1.15rem; border-radius: 1.1rem; background: #ffffff1a; box-shadow: inset 0 0 0 1.5px #ffffff59; color: white; font-weight: 800; text-decoration: none; transition: background .2s, color .2s; }
   .caminos a:hover { background: var(--amarillo); color: var(--noche); }
-  .caminos .dibujo { width: 2.5rem; }
   .hero :focus-visible { outline-color: var(--amarillo); }
 
   .ventajas { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 1.5rem; list-style: none; padding-top: 1.4rem; }
   .ventajas li { display: flex; align-items: center; gap: .75rem; font-weight: 800; line-height: 1.2; }
-  .ventajas .dibujo { width: 3.3rem; }
+
+  .ventajas span { display: grid; place-items: center; border-radius: 50%; width: 1.8rem; flex: none; aspect-ratio: 1; color: var(--morado); background: var(--lila); }
 
   /* Dos puntos de partida */
   .casos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2.2rem; }
   .caso { display: flex; flex-direction: column; padding: clamp(1.3rem, 2.6vw, 2.2rem); border-radius: 2rem; scroll-margin-top: 1rem; }
   .caso--base { --raya: #e9c65c; background: linear-gradient(150deg, #fff6dc, #ffe596); }
   .caso--academia { --raya: #c9b2f5; background: linear-gradient(150deg, #f5f0ff, #ddccff); }
-  .caso h3 { display: flex; align-items: center; gap: .8rem; font-size: clamp(1.4rem, 2.3vw, 1.75rem); letter-spacing: -.03em; }
-  .caso h3 .dibujo { width: 3.7rem; }
+  .caso__inicio { display: grid; grid-template-columns: 37% 1fr; align-items: center; gap: 1.4rem; }
+  .caso__inicio img { width: 100%; height: auto; border-radius: 1.25rem; }
+  .caso > p { margin-top: 1.2rem; }
+  .ver-plan { display: inline-flex; align-items: center; gap: .55rem; margin-top: .8rem; color: #5322b7; font-weight: 850; }
+  .caso h3 { font-size: clamp(1.4rem, 2.3vw, 1.75rem); letter-spacing: -.03em; }
   .caso ul { list-style: none; margin-block: .9rem 1.6rem; }
   .caso li + li { border-top: 1.5px solid var(--raya); }
   .caso li a { display: block; padding-block: 1.1rem; color: inherit; text-decoration: none; }
@@ -300,7 +350,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
   .cuaderno { background: linear-gradient(#7033ce12 1px, transparent 1px), linear-gradient(90deg, #7033ce12 1px, transparent 1px), linear-gradient(110deg, #faf8ff, #ede5ff); background-size: 32px 32px, 32px 32px, auto; }
   .ejercicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 0 clamp(2rem, 6vw, 5rem); align-items: start; }
   .ejercicio__texto p { margin-top: .8rem; font-size: 1.13rem; }
-  .ejercicio__video { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 1.2rem; }
+  .ejercicio__video { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 1.2rem; }
   .ejercicio__video video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 1.5rem; background: white; box-shadow: 5px 6px 0 var(--amarillo); }
   .ejercicio .hoja { margin-top: 2.6rem; }
   .opciones { display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -357,11 +407,11 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
   .celdas { display: grid; grid-template-columns: repeat(8, 1fr); align-content: start; gap: 5px; margin-block: 1.1rem 1.4rem; aspect-ratio: 8 / 2; }
   .celdas i { aspect-ratio: 1; border-radius: .3rem; background: var(--amarillo); transition: transform .4s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; transition-delay: calc(var(--n) * 45ms + 250ms); }
   .plan h3 { font-size: 1.3rem; }
-  .plan div p { margin-top: .5rem; color: #e9e1f7; }
+  .plan div p { padding-bottom: 1.5rem; margin-top: .5rem; color: #e9e1f7; }
   .horas:has([value='base']:checked) .para-academia, .horas:has([value='academia']:checked) .para-base { display: none; }
   .plan .btn { margin-top: auto; background: white; color: #5322b7; padding-inline: 1.1rem; }
   .plan .btn:hover { background: var(--amarillo); color: var(--noche); }
-  .plan [class^='para-'] { padding-bottom: 1.5rem; }
+  .plan [class^='para-'] { display: flex; flex-direction: column; flex: 1; }
 
   /* Universidades */
   .universidades { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -373,7 +423,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
   .nombres li:last-child { border: 0; font-size: 1.25rem; line-height: 1.35; letter-spacing: -.01em; color: var(--noche); }
 
   .padres { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; overflow: hidden; border-radius: 2rem; background: linear-gradient(120deg, #fff6dc, #ffe08a); }
-  .padres img { width: 100%; height: 100%; object-fit: cover; }
+  .padres img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 1.5; object-fit: cover; object-position: center 12%; }
   .padres > div { padding: clamp(1.5rem, 3.6vw, 3.2rem); }
   .padres p { margin-block: 1rem 1.6rem; }
   .padres .btn { background: #087d50; }
@@ -382,7 +432,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
 
   .cierre { display: grid; grid-template-columns: minmax(0, 1fr) clamp(11rem, 24vw, 18rem); align-items: center; gap: 2rem; }
   .cierre p { font-size: 1.13rem; }
-  .cierre img { width: 100%; height: auto; }
+  .cierre img { width: 100%; height: auto; border-radius: 1.5rem; box-shadow: 5px 6px 0 var(--amarillo); }
 
   .flotante { position: fixed; z-index: 9; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); background: #087d50; box-shadow: 0 6px 20px #24183f55; }
   .flotante:hover { background: #056441; }
@@ -412,10 +462,12 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
     .plan { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 2rem; }
     .plan__horas { grid-column: 1; }
     .celdas { grid-column: 1; grid-row: 2 / span 2; margin-bottom: 0; }
-    .plan [class^='para-'] { grid-column: 2; grid-row: 1 / span 2; }
-    .plan .btn { grid-column: 2; justify-self: start; }
+    .plan [class^='para-'] { grid-column: 2; grid-row: 1 / span 3; }
+    .plan .btn { align-self: start; }
   }
   @media (max-width: 900px) {
+    .hero__texto h1 { font-size: min(8.5vw, 3.3rem); max-width: 12em; }
+    .caso__inicio { grid-template-columns: min(36%, 12rem) 1fr; }
     .clase, .universidades { grid-template-columns: minmax(0, 1fr); }
     .clase__intro { position: static; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
     .clase__intro img { margin-top: 0; }
@@ -431,12 +483,15 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
   }
   @media (max-width: 600px) {
     .hero__apoyo { grid-template-columns: minmax(0, 1fr) 40%; }
-    .retrato figcaption { left: auto; right: 0; bottom: -.7rem; padding: .4rem .6rem; font-size: .78rem; white-space: nowrap; }
-    .caminos { display: grid; }
+    .retrato figcaption { left: auto; right: 0; bottom: -.7rem; padding: .4rem .45rem; font-size: .71rem; white-space: nowrap; }
+    .caminos { display: grid; gap: .55rem; }
+    .caminos a { justify-content: space-between; min-height: 2.9rem; }
+    .caso__inicio { gap: .9rem; }
+    .caso h3 { font-size: 1.25rem; }
+    .elige { min-width: 0; }
     .clase__intro { grid-template-columns: minmax(0, 1fr); }
     .opciones { gap: .5rem; }
     .opciones button { padding-inline: 1rem; }
-    .ventajas .dibujo { width: 2.6rem; }
     .ventajas li { gap: .55rem; font-size: .98rem; }
     .caso { border-radius: 1.5rem; }
     .caso > .btn, .padres .btn, .universidades .btn, .plan .btn { width: 100%; padding-inline: .8rem; }

@@ -9,33 +9,27 @@ export const pre = {
   descripcion:
     'Clases particulares online de matemática para tu examen de admisión. Recupera la base o refuerza lo que ves en tu academia. Consulta precios y horarios.',
   imagen: '/og-preuniversitario.png',
-  imagenAlt: 'Mate Fácil Academy. Una postulante resuelve ejercicios de matemática en su cuaderno.',
+  imagenAlt: 'Mate Fácil Academy. Una postulante practica matemática en una clase individual en línea.',
+  foto: '/preuniversitario/postulante.webp',
   bajada:
-    'Empieza por lo que te cuesta, aunque sean las fracciones, o trae el ejercicio que no pudiste resolver en clase. Un profesor lo trabaja contigo, paso a paso.',
+    'Recupera la base o practica con las guías de tu academia. En cada clase tendrás un profesor solo para ti.',
   mensaje: 'Hola, quiero información sobre las clases preuniversitarias de matemática.',
 };
 
-// Celda de cada dibujo en public/iconos.webp (3 × 3) o public/niveles.webp (3 × 2)
-const icono = (pos: string) => `background: url("/iconos.webp") ${pos} / 300% 300% no-repeat`;
-const nivel = (pos: string) => `background: url("/niveles.webp") ${pos} / 300% 200% no-repeat`;
-
-export const ventajas = [
-  { texto: 'Profesor individual', dibujo: icono('100% 0') },
-  { texto: 'Todas las universidades', dibujo: nivel('50% 100%') },
-  { texto: 'Desde casa', dibujo: icono('0 0') },
-  { texto: 'Horarios a coordinar', dibujo: icono('50% 100%') },
-];
+export const ventajas = ['Clases uno a uno', 'Online en vivo', 'Universidades del Perú', 'Horarios a coordinar'];
 
 export type Caso = 'base' | 'academia';
 
 export const casos: {
-  id: Caso; titulo: string; dibujo: string; boton: string; mensaje: string;
+  id: Caso; titulo: string; pregunta: string; intro: string; alt: string; boton: string; mensaje: string;
   dudas: { titulo: string; texto: string; accion: string; mensaje: string }[];
 }[] = [
   {
     id: 'base',
-    titulo: 'Me falta base',
-    dibujo: icono('50% 0'),
+    titulo: 'Quiero nivelarme',
+    pregunta: '¿Te falta base para postular?',
+    intro: 'Si las fracciones todavía te complican, empezamos por ahí. Repasa lo que necesitas del colegio y aplícalo a preguntas de admisión.',
+    alt: 'Postulante que practica operaciones con fracciones en su cuaderno',
     boton: 'Quiero nivelarme en matemática',
     mensaje: 'Hola, quiero recuperar mi base matemática para postular. ¿Cuánto cuestan las clases y qué horarios tienen?',
     dudas: [
@@ -56,7 +50,9 @@ export const casos: {
   {
     id: 'academia',
     titulo: 'Voy a una academia',
-    dibujo: icono('0 50%'),
+    pregunta: '¿Tu academia ya cambió de tema?',
+    intro: 'Trae la pregunta que dejaste en blanco en tu último simulacro. Revisamos tu intento y practicamos con otra pregunta parecida.',
+    alt: 'Dos postulantes revisan la hoja de respuestas de un simulacro',
     boton: 'Quiero reforzar lo de mi academia',
     mensaje: 'Hola, estoy en una academia y quiero reforzar los temas que me cuestan. ¿Qué horarios tienen?',
     dudas: [
@@ -93,9 +89,9 @@ export const ejercicio = {
 };
 
 export const clase = {
-  titulo: 'De «entendí en clase» a «puedo resolverlo por mi cuenta»',
+  titulo: 'De tu guía a una solución propia',
   texto:
-    'En la pizarra todo parecía claro. Luego cambió un dato y ya no supiste cómo empezar. En tu clase individual vuelves justo a ese paso. Mira cómo lo trabajamos con este problema:',
+    'Trae el enunciado y tu intento, aunque esté incompleto. Si una fórmula no funcionó, revisa con tu profesor qué condición faltaba. Después, resuelve una variante sin mirar la solución y explica cómo comprobaste el resultado.',
   problema: 'Una mochila cuesta S/ 100. Le aplican un descuento del 20 % y luego otro del 10 %. ¿Pagas S/ 70 o S/ 72?',
   // `precio` y `resta` dibujan la barra de cada paso
   pasos: [
@@ -107,29 +103,35 @@ export const clase = {
 };
 
 export const horas = {
-  titulo: '¿Cuánto tiempo necesitas?',
-  texto: 'Son referencias para organizar tus clases. Puedes pedir otra cantidad de horas según tu temario y tu disponibilidad.',
+  titulo: 'Elige un plan de preparación',
+  texto: 'Las horas son una referencia. Ajustamos las sesiones a tu nivel, al temario de admisión y al tiempo que tienes entre clases.',
   planes: [
     {
       cantidad: 8,
       base: { titulo: 'Reforzar un tema', texto: 'Concéntrate en una dificultad puntual, como pasar de una fracción a un porcentaje y usarlo para calcular descuentos.' },
       academia: { titulo: 'Resolver dudas de una guía', texto: 'Elige los ejercicios que quedaron pendientes, repasa el método con tu profesor y aplícalo a preguntas nuevas.' },
-      boton: 'Consultar por 8 horas', mensaje: 'Hola, quisiera saber el precio y los horarios para 8 horas de matemática preuniversitaria.',
+      boton: 'Consultar por 8 horas',
     },
     {
       cantidad: 10,
       base: { titulo: 'Conectar dos temas', texto: 'Si sabes operar pero te cuesta plantear, practica cómo traducir un enunciado a una ecuación y comprobar tu respuesta.' },
       academia: { titulo: 'Revisar un simulacro', texto: 'Trabaja las preguntas que fallaste o te tomaron más tiempo. Practica cómo elegir un procedimiento y comprobar el resultado.' },
-      boton: 'Consultar por 10 horas', mensaje: 'Hola, quisiera saber el precio y los horarios para 10 horas de matemática preuniversitaria.',
+      boton: 'Consultar por 10 horas',
     },
     {
       cantidad: 16,
       base: { titulo: 'Recuperar la base paso a paso', texto: 'Empieza con operaciones y proporciones. Avanza hacia ecuaciones y preguntas de admisión a tu ritmo.' },
-      academia: { titulo: 'Acompañarte durante la academia', texto: 'Alterna el repaso de temas anteriores con los ejercicios nuevos de cada semana, según el avance de tu academia.' },
-      boton: 'Consultar por 16 horas o más', mensaje: 'Hola, quisiera saber el precio y los horarios para 16 horas o más de matemática preuniversitaria.',
+      academia: { titulo: 'Seguir el ritmo de la academia', texto: 'Alterna el repaso de temas anteriores con los ejercicios nuevos de cada semana, según el avance de tu academia.' },
+      boton: 'Consultar por 16 horas o más',
     },
   ],
 };
+
+export function consultaPlan(plan: typeof horas.planes[number], caso: Caso) {
+  const objetivo = caso === 'base' ? 'nivelarme en matemática' : 'reforzar lo que veo en mi academia';
+  const duracion = plan.cantidad === 16 ? '16 horas o más' : `${plan.cantidad} horas`;
+  return `Hola, quiero ${objetivo}. Me interesa el plan de ${duracion} para ${plan[caso].titulo.toLowerCase()}. ¿Qué precio y horarios tienen?`;
+}
 
 export const universidades = {
   titulo: 'Preparamos según la universidad a la que postulas',
@@ -143,7 +145,7 @@ export const universidades = {
 
 export const padres = {
   titulo: '¿Tu hijo estudia, pero sigue con dudas?',
-  texto: 'En una clase individual puede detenerse, preguntar y volver a intentar el ejercicio con su profesor. Cuéntanos qué le cuesta y a qué universidad postula, y te ayudamos a elegir cuántas horas dedicar.',
+  texto: 'Cuéntanos a qué universidad postula y qué temas le cuestan. Si asiste a una academia, comparte su guía o su último simulacro. Te ayudamos a elegir los temas y las horas de refuerzo.',
   boton: 'Pedir información para mi hijo',
   mensaje: 'Hola, mi hijo está preparando su examen de admisión. Quisiera consultar por clases individuales de matemática.',
 };
@@ -185,7 +187,7 @@ export const esquemaPre = {
     },
     {
       '@type': 'Service', '@id': `${url}#servicio`, url, name: 'Clases particulares de matemática preuniversitaria', description: pre.descripcion,
-      image: `${sitio.url}/clases/preuniversitario.webp`, serviceType: 'Clases particulares de matemáticas online en vivo', provider: { '@id': org },
+      image: sitio.url + pre.foto, serviceType: 'Clases particulares de matemáticas online en vivo', provider: { '@id': org },
       areaServed: { '@type': 'Country', name: 'Perú' },
       audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Postulantes a universidades públicas y privadas del Perú' },
       availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, name: 'Clases online en vivo' },

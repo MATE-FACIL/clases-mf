@@ -1,5 +1,5 @@
 // Versiones en texto plano para asistentes de IA (GEO), generadas desde sitio.ts.
-import { casos, horas, pre, preguntas, universidades } from './preuniversitario';
+import { casos, clase, horas, pre, preguntas, universidades } from './preuniversitario';
 import { faqs, ib, pasos, recuperacion, resumen, servicios, sitio } from './sitio';
 
 const lista = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n');
@@ -89,10 +89,19 @@ ${lista(recuperacion.casos.map((c) => `${c.titulo}: ${c.texto}`))}
 
 ${pre.descripcion}
 
-${casos.map((c) => `${c.titulo}:\n${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}`).join('\n\n')}
+${casos.map((c) => `[${c.titulo}](${sitio.url}${pre.ruta}#caso-${c.id}). ${c.intro}\n${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}`).join('\n\n')}
 
-Horas de referencia:
-${lista(horas.planes.map((p) => `${p.cantidad}${p.cantidad === 16 ? ' horas o más' : ' horas'}: ${p.base.titulo.toLowerCase()} o ${p.academia.titulo.toLowerCase()}`))}
+[Horas de referencia](${sitio.url}${pre.ruta}#horas)
+
+${casos.map((c) => `### ${c.titulo}\n${lista(horas.planes.map((p) => `${p.cantidad} horas${p.cantidad === 16 ? ' o más' : ''} — ${p[c.id].titulo}. ${p[c.id].texto}`))}`).join('\n\n')}
+
+### [${clase.titulo}](${sitio.url}${pre.ruta}#clase)
+
+${clase.texto}
+
+${clase.problema}
+${lista(clase.pasos.map((p) => p.texto))}
+${clase.variante}
 
 Universidades: ${universidades.nombres.join(', ')} ${universidades.resto}. Temas: ${universidades.temas.join(', ').toLowerCase()}.
 
