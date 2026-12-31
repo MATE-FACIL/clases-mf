@@ -1,4 +1,5 @@
 // Versiones en texto plano para asistentes de IA (GEO), generadas desde sitio.ts.
+import { casos, horas, pre, preguntas, universidades } from './preuniversitario';
 import { faqs, ib, pasos, recuperacion, resumen, servicios, sitio } from './sitio';
 
 const lista = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n');
@@ -20,6 +21,7 @@ ${servicios.map((s) => `- [${s.titulo}](${sitio.url}/#${s.id}): ${s.respuesta}`)
 
 ## Información
 
+- [Matemática preuniversitaria](${sitio.url}${pre.ruta}): ${pre.descripcion}
 - [Recuperación escolar y reforzamiento vacacional](${sitio.url}/#recuperacion): ${recuperacion.texto}
 - [Hacer diagnóstico gratuito](${sitio.diagnosticoUrl})
 - [Cómo empezar](${sitio.url}/#como-empezar): ${pasos.map((p) => p.titulo.toLowerCase()).join(', ')}.
@@ -82,6 +84,19 @@ ${ib.nota}
 ${recuperacion.texto}
 
 ${lista(recuperacion.casos.map((c) => `${c.titulo}: ${c.texto}`))}
+
+## [Matemática preuniversitaria](${sitio.url}${pre.ruta})
+
+${pre.descripcion}
+
+${casos.map((c) => `${c.titulo}:\n${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}`).join('\n\n')}
+
+Horas de referencia:
+${lista(horas.planes.map((p) => `${p.cantidad}${p.cantidad === 16 ? ' horas o más' : ' horas'}: ${p.base.titulo.toLowerCase()} o ${p.academia.titulo.toLowerCase()}`))}
+
+Universidades: ${universidades.nombres.join(', ')} ${universidades.resto}. Temas: ${universidades.temas.join(', ').toLowerCase()}.
+
+${preguntas.map((f) => `### ${f.p}\n\n${f.r}`).join('\n\n')}
 
 ## Cómo empezar
 

@@ -11,7 +11,7 @@ export const sitio = {
   whatsappVisible: '+51 992 005 096',
   facebook: 'https://www.facebook.com/mimatefacilperu',
   tiktok: 'https://www.tiktok.com/@mate_facil',
-  actualizado: '2026-12-30',
+  actualizado: '2026-12-31',
   titulo: 'Clases particulares de matemáticas online | Mate Fácil',
   descripcion:
     'Clases de matemáticas online en vivo para primaria, secundaria, admisión, IB y universidad. Haz tu diagnóstico gratuito en Mate Fácil Academy.',
@@ -54,6 +54,7 @@ export type Servicio = {
   ejercicio: { enunciado: string; pasos: string[]; respuesta: string; figura: Figura; alt: string; video?: Video };
   mensaje: string;
   boton: string;
+  pagina?: { href: string; texto: string }; // página propia del nivel, si la tiene
 };
 
 export const servicios: Servicio[] = [
@@ -137,6 +138,7 @@ export const servicios: Servicio[] = [
     },
     mensaje: 'Hola, quiero información sobre las clases preuniversitarias de matemáticas.',
     boton: 'Consultar por preuniversitario',
+    pagina: { href: '/preuniversitario', texto: 'Ver la preparación preuniversitaria' },
   },
   {
     id: 'bachillerato-internacional',

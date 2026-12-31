@@ -4,9 +4,10 @@ import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.w
 import '../styles/global.css';
 import { sitio } from '../data/sitio';
 
-interface Props { titulo: string; descripcion: string; indexar?: boolean; esquema?: object }
-const { titulo, descripcion, indexar = true, esquema } = Astro.props;
-const imagen = new URL(sitio.imagen, sitio.url).href;
+interface Props { titulo: string; descripcion: string; ruta?: string; imagen?: string; imagenAlt?: string; indexar?: boolean; esquema?: object }
+const { titulo, descripcion, ruta = '/', imagen: archivo = sitio.imagen, imagenAlt = sitio.imagenAlt, indexar = true, esquema } = Astro.props;
+const imagen = new URL(archivo, sitio.url).href;
+const direccion = sitio.url + ruta;
 const fuentes = `@font-face{font-family:Bricolage;src:url(${bricolage}) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:NunitoV;src:url(${nunito}) format('woff2');font-weight:200 1000;font-display:swap}`;
 ---
 <!doctype html>
@@ -26,25 +27,25 @@ const fuentes = `@font-face{font-family:Bricolage;src:url(${bricolage}) format('
     {indexar ? (
       <>
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <link rel="canonical" href={`${sitio.url}/`} />
+        <link rel="canonical" href={direccion} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_PE" />
         <meta property="og:site_name" content={sitio.nombre} />
         <meta property="og:title" content={titulo} />
         <meta property="og:description" content={descripcion} />
-        <meta property="og:url" content={`${sitio.url}/`} />
+        <meta property="og:url" content={direccion} />
         <meta property="og:image" content={imagen} />
         <meta property="og:image:secure_url" content={imagen} />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={sitio.imagenAlt} />
+        <meta property="og:image:alt" content={imagenAlt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={titulo} />
         <meta name="twitter:description" content={descripcion} />
         <meta name="twitter:image" content={imagen} />
-        <meta name="twitter:image:alt" content={sitio.imagenAlt} />
+        <meta name="twitter:image:alt" content={imagenAlt} />
       </>
     ) : <meta name="robots" content="noindex" />}
     {esquema && <script is:inline type="application/ld+json" set:html={JSON.stringify(esquema).replace(/</g, '\\u003c')} />}

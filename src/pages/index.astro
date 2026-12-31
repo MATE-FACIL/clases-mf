@@ -1,6 +1,7 @@
 ---
 import Diagnostico from '../components/Diagnostico.astro';
 import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
 import Flecha from '../components/Flecha.astro';
 import Pie from '../components/Pie.astro';
 import Recuperacion from '../components/Recuperacion.astro';
@@ -11,23 +12,12 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
 ---
 <Base titulo={sitio.titulo} descripcion={sitio.descripcion} esquema={esquema}>
   <a class="saltar" href="#contenido">Ir al contenido</a>
-  <header class="cabecera">
-    <div class="contenedor cabecera__fila">
-      <a class="logo" href="/" aria-label="Mate Fácil Academy, inicio"><img src="/logo-matefacil.webp" alt="" width="360" height="440" /></a>
-      <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menú principal" hidden>
-        <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-      </button>
-      <nav aria-label="Principal" id="menu">
-        <ul>
-          <li><a href="#contenido" aria-current="location">Inicio</a></li>
-          <li><a href="#niveles">Niveles</a></li>
-          <li><a href="#como-empezar">Cómo funciona</a></li>
-          <li><a href="#preguntas">Preguntas frecuentes</a></li>
-        </ul>
-      </nav>
-      <a class="btn directo" href={wa()}><WhatsApp /> WhatsApp</a>
-    </div>
-  </header>
+  <Cabecera enlaces={[
+    { href: '#contenido', texto: 'Inicio' },
+    { href: '#niveles', texto: 'Niveles' },
+    { href: '#como-empezar', texto: 'Cómo funciona' },
+    { href: '#preguntas', texto: 'Preguntas frecuentes' },
+  ]} />
 
   <main id="contenido">
     <section class="hero">
@@ -104,6 +94,7 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
                 <div><h3>Cómo trabajamos</h3><ul>{s.trabajo.map((t) => <li>{t}</li>)}</ul></div>
               </div>
               <a class="btn" href={wa(s.mensaje)}>{s.boton}</a>
+              {s.pagina && <a class="btn btn--linea" href={s.pagina.href}>{s.pagina.texto} <Flecha /></a>}
             </div>
             <article class="hoja" aria-label={`Ejercicio de muestra de ${s.corto}`}>
               <h3>Ejercicio de práctica</h3>
@@ -193,46 +184,6 @@ import { faqs, ib, pasos, resumen, servicios, sitio, wa } from '../data/sitio';
     ].join('\n');
     location.href = `${form.action}?text=${encodeURIComponent(texto)}`;
   });
-
-  const boton = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-  const menu = document.querySelector<HTMLElement>('#menu')!;
-  const abrir = (estado: boolean) => {
-    boton.setAttribute('aria-expanded', String(estado));
-    menu.classList.toggle('abierto', estado);
-  };
-  boton.hidden = false;
-  document.addEventListener('click', (e) => abrir(boton.contains(e.target as Node) && !menu.classList.contains('abierto')));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('abierto')) {
-      abrir(false);
-      boton.focus();
-    }
-  });
-  document.addEventListener('focusin', (e) => {
-    if (!menu.contains(e.target as Node) && e.target !== boton) abrir(false);
-  });
-
-  const enlaces = Array.from(menu.querySelectorAll('a'));
-  const secciones = [...enlaces.map((a) => document.querySelector(a.hash)!), document.querySelector('#contacto')!];
-  let actual = -1;
-  const actualizar = () => {
-    const indice = secciones.findLastIndex((s) => s.getBoundingClientRect().top <= 140);
-    if (indice === actual) return;
-    actual = indice;
-    enlaces.forEach((a, i) => {
-      if (i === indice) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-  };
-  window.addEventListener('scroll', actualizar, { passive: true });
-  actualizar();
-
-  function mostrarPregunta() {
-    const destino = document.getElementById(location.hash.slice(1));
-    if (destino instanceof HTMLDetailsElement) destino.open = true;
-  }
-  window.addEventListener('hashchange', mostrarPregunta);
-  mostrarPregunta();
 
   // Oculta el acceso fijo cuando ya hay otro visible o se está llenando la ficha.
   const flotante = document.querySelector<HTMLElement>('.prueba--fija')!;

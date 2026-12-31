@@ -1,18 +1,23 @@
 // Datos estructurados (schema.org). Solo repiten lo que se ve en la página.
 import { faqs, resumen, servicios, sitio } from './sitio';
 
-const org = `${sitio.academiaUrl}/#organizacion`;
+export const org = `${sitio.academiaUrl}/#organizacion`;
 const pagina = `${sitio.url}/#pagina`;
+
+// Academia y sitio: iguales en todas las páginas
+export const comunes = [
+  {
+    '@type': 'EducationalOrganization', '@id': org, name: sitio.nombre, url: sitio.academiaUrl,
+    logo: `${sitio.url}/logo-matefacil.webp`, sameAs: [sitio.facebook, sitio.tiktok],
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${sitio.whatsapp}`, availableLanguage: 'es' },
+  },
+  { '@type': 'WebSite', '@id': `${sitio.url}/#web`, url: `${sitio.url}/`, name: 'Clases de Mate Fácil Academy', inLanguage: 'es-PE', publisher: { '@id': org } },
+];
 
 export const esquema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'EducationalOrganization', '@id': org, name: sitio.nombre, url: sitio.academiaUrl,
-      logo: `${sitio.url}/logo-matefacil.webp`, sameAs: [sitio.facebook, sitio.tiktok],
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${sitio.whatsapp}`, availableLanguage: 'es' },
-    },
-    { '@type': 'WebSite', '@id': `${sitio.url}/#web`, url: `${sitio.url}/`, name: 'Clases de Mate Fácil Academy', inLanguage: 'es-PE', publisher: { '@id': org } },
+    ...comunes,
     {
       '@type': 'WebPage', '@id': pagina, url: `${sitio.url}/`, name: sitio.titulo, description: sitio.descripcion, abstract: resumen,
       inLanguage: 'es-PE', dateModified: sitio.actualizado, isPartOf: { '@id': `${sitio.url}/#web` }, publisher: { '@id': org },

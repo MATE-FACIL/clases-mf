@@ -2,6 +2,13 @@
 import WhatsApp from './WhatsApp.astro';
 import { servicios, sitio, wa } from '../data/sitio';
 
+// En una subpágina, `raiz="/"` hace que los enlaces a secciones vuelvan a la portada.
+interface Props { raiz?: '' | '/'; aviso?: string }
+const {
+  raiz = '',
+  aviso = 'Mate Fácil Academy no está afiliada al International Baccalaureate ni cuenta con su respaldo.',
+} = Astro.props;
+
 // Celda de cada dibujo en public/iconos.webp (3 × 3) y en public/niveles.webp (3 × 2)
 const icono = (fondo: string, pos: string) => `--fondo: ${fondo}; --pos: ${pos}; --hoja: url("/iconos.webp"); --celdas: 300% 300%`;
 const nivel = (fondo: string, pos: string) => `--fondo: ${fondo}; --pos: ${pos}; --hoja: url("/niveles.webp"); --celdas: 300% 200%`;
@@ -9,14 +16,14 @@ const nivel = (fondo: string, pos: string) => `--fondo: ${fondo}; --pos: ${pos};
 const grupos = [
   {
     id: 'pie-pagina',
-    titulo: 'En esta página',
+    titulo: raiz ? 'Web de clases' : 'En esta página',
     enlaces: [
-      { href: '#contenido', texto: 'Inicio', dibujo: icono('#d6f8ef', '0 0') },
-      { href: '#recuperacion', texto: 'Recuperación escolar', dibujo: icono('#ffe3dc', '50% 100%') },
-      { href: '#niveles', texto: 'Niveles', dibujo: icono('#fff1ce', '50% 0') },
-      { href: '#como-empezar', texto: 'Cómo funciona', dibujo: icono('#dceeff', '100% 0') },
-      { href: '#preguntas', texto: 'Preguntas frecuentes', dibujo: nivel('#ece2ff', '100% 100%') },
-      { href: '#formulario', texto: 'Consultar por clases', dibujo: icono('#ffe3dc', '0 50%') },
+      { href: raiz + '#contenido', texto: 'Inicio', dibujo: icono('#d6f8ef', '0 0') },
+      { href: raiz + '#recuperacion', texto: 'Recuperación escolar', dibujo: icono('#ffe3dc', '50% 100%') },
+      { href: raiz + '#niveles', texto: 'Niveles', dibujo: icono('#fff1ce', '50% 0') },
+      { href: raiz + '#como-empezar', texto: 'Cómo funciona', dibujo: icono('#dceeff', '100% 0') },
+      { href: raiz + '#preguntas', texto: 'Preguntas frecuentes', dibujo: nivel('#ece2ff', '100% 100%') },
+      { href: raiz + '#formulario', texto: 'Consultar por clases', dibujo: icono('#ffe3dc', '0 50%') },
     ],
   },
   {
@@ -42,7 +49,7 @@ const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyl
   <div class="contenedor">
     <div class="pie__fila">
       <div class="marca">
-        <a class="marca__logo" href="#contenido" aria-label="Mate Fácil Academy, volver al inicio">
+        <a class="marca__logo" href={raiz || '#contenido'} aria-label="Mate Fácil Academy, volver al inicio">
           <img src="/logo-matefacil.webp" alt="" width="360" height="440" loading="lazy" />
         </a>
         <p>Clases de matemáticas online y en vivo, de primaria a la universidad.</p>
@@ -65,7 +72,7 @@ const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyl
         <h2 id="pie-niveles">Clases por nivel</h2>
         <ul>
           {servicios.map((s) => (
-            <li><a href={`#${s.id}`}><span class="loseta" style={dibujos[s.id]}><span class="icono" aria-hidden="true"></span></span>{s.corto}</a></li>
+            <li><a href={s.pagina?.href ?? `${raiz}#${s.id}`}><span class="loseta" style={dibujos[s.id]}><span class="icono" aria-hidden="true"></span></span>{s.corto}</a></li>
           ))}
         </ul>
       </nav>
@@ -87,7 +94,7 @@ const fecha = new Date(sitio.actualizado).toLocaleDateString('es-PE', { dateStyl
       ))}
     </div>
     <div class="legal">
-      <p>Mate Fácil Academy no está afiliada al International Baccalaureate ni cuenta con su respaldo.</p>
+      <p>{aviso}</p>
       <p>Actualizado el <time datetime={sitio.actualizado}>{fecha}</time></p>
     </div>
   </div>

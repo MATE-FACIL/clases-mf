@@ -1,0 +1,65 @@
+---
+import WhatsApp from './WhatsApp.astro';
+import { wa } from '../data/sitio';
+// `enlaces` va en el mismo orden que las secciones de la página: así se marca en cuál está la persona.
+interface Props { enlaces: { href: string; texto: string }[]; mensaje?: string }
+const { enlaces, mensaje } = Astro.props;
+---
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="logo" href="/" aria-label="Mate Fácil Academy, inicio"><img src="/logo-matefacil.webp" alt="" width="360" height="440" /></a>
+    <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menú principal" hidden>
+      <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+    </button>
+    <nav aria-label="Principal" id="menu">
+      <ul>
+        {enlaces.map((e) => <li><a href={e.href} aria-current={e.href === '#contenido' ? 'location' : undefined}>{e.texto}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn directo" href={wa(mensaje)}><WhatsApp /> WhatsApp</a>
+  </div>
+</header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const abrir = (estado: boolean) => {
+    boton.setAttribute('aria-expanded', String(estado));
+    menu.classList.toggle('abierto', estado);
+  };
+  boton.hidden = false;
+  document.addEventListener('click', (e) => abrir(boton.contains(e.target as Node) && !menu.classList.contains('abierto')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('abierto')) {
+      abrir(false);
+      boton.focus();
+    }
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!menu.contains(e.target as Node) && e.target !== boton) abrir(false);
+  });
+
+  // Solo los enlaces a secciones de esta página
+  const enlaces = Array.from(menu.querySelectorAll('a')).filter((a) => a.getAttribute('href')!.startsWith('#'));
+  const secciones = [...enlaces.map((a) => document.querySelector(a.hash)!), document.querySelector('#contacto')!];
+  let actual = -1;
+  const actualizar = () => {
+    const indice = secciones.findLastIndex((s) => s.getBoundingClientRect().top <= 140);
+    if (indice === actual) return;
+    actual = indice;
+    enlaces.forEach((a, i) => {
+      if (i === indice) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', actualizar, { passive: true });
+  actualizar();
+
+  // Un enlace directo a una pregunta frecuente la abre
+  function mostrarPregunta() {
+    const destino = document.getElementById(location.hash.slice(1));
+    if (destino instanceof HTMLDetailsElement) destino.open = true;
+  }
+  window.addEventListener('hashchange', mostrarPregunta);
+  mostrarPregunta();
+</script>

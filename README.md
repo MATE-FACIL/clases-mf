@@ -1,6 +1,6 @@
 # Clases particulares de matemáticas · Mate Fácil Academy
 
-Landing de una sola página con cinco servicios: primaria, secundaria, preuniversitario, Bachillerato Internacional y universidad. Astro estático, preparada para Cloudflare. Publicada en https://clases.matefacilacademy.org
+Portada con cinco servicios (primaria, secundaria, preuniversitario, Bachillerato Internacional y universidad) y una subpágina para postulantes, `/preuniversitario`. Astro estático, preparada para Cloudflare. Publicada en https://clases.matefacilacademy.org
 
 ## Uso
 
@@ -16,8 +16,9 @@ pnpm cf:simular   # simula la publicación, no sube nada
 ## Dónde se cambia cada cosa
 
 - Textos, servicios, preguntas y WhatsApp: `src/data/sitio.ts`. De ahí salen la página, los datos estructurados, `llms.txt`, `llms-full.txt`, `robots.txt` y `sitemap.xml`. Al editar, actualizar también la fecha `actualizado`.
+- Página `/preuniversitario`: textos, horas, preguntas y mensajes de WhatsApp en `src/data/preuniversitario.ts`; diseño en `src/pages/preuniversitario.astro`. El nivel se enlaza desde la portada con `pagina` en `sitio.ts`.
 - Video de un ejercicio: poner el `.mp4` y su portada `.webp` en `public/videos/` y completar `video` en el ejercicio de ese nivel (`src/data/sitio.ts`). Sin `video` se muestra el dibujo.
-- Imagen para redes: `pnpm build && pnpm og && pnpm build`.
+- Imágenes para redes: `pnpm build && pnpm og && pnpm build`.
 - Cabeceras y CSP: `public/_headers`. Si se agrega Google Ads, Analytics o Meta Pixel, hay que permitir su dominio ahí.
 
 ## Para publicar
