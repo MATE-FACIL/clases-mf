@@ -7,15 +7,19 @@
   // La dirección workers.dev sigue activa por los enlaces ya compartidos; la canónica es la del dominio propio.
   "workers_dev": true,
   "preview_urls": false,
-  // Dominio propio (debe coincidir con `url` en src/data/sitio.ts):
-  "routes": [{ "pattern": "clases.matefacilacademy.org", "custom_domain": true }],
+  // Dominios propios (deben coincidir con `url` y `preUrl` en src/data/sitio.ts):
+  "routes": [
+    { "pattern": "clases.matefacilacademy.org", "custom_domain": true },
+    { "pattern": "pre.matefacilacademy.org", "custom_domain": true }
+  ],
   // Sitio estático: Cloudflare sirve los archivos sin gastar requests. Cabeceras en public/_headers.
-  // El Worker solo atiende /videos/*, para que se reproduzcan en Safari (ver worker/index.js).
+  // El Worker solo atiende la raíz (elige la página según el dominio), la dirección anterior
+  // /preuniversitario y los videos, para que se reproduzcan en Safari (ver worker/index.js).
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/videos/*"],
+    "run_worker_first": ["/", "/preuniversitario", "/videos/*"],
     "not_found_handling": "404-page"
   }
 }

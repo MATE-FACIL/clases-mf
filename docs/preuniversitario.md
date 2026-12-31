@@ -1,6 +1,6 @@
 # Matemática preuniversitaria
 
-La ruta `/preuniversitario` integra MF-A-Nivelacion.docx y MF-B-Academia.docx. El primer recorrido parte de operaciones, porcentajes y planteamiento. El segundo usa guías y simulacros. Comparten los planes de 8, 10 y 16 horas o más, la información para familias, universidades y preguntas frecuentes. La distribución de horas se coordina con el estudiante.
+La página https://pre.matefacilacademy.org (ruta `/preuniversitario` del proyecto) integra MF-A-Nivelacion.docx y MF-B-Academia.docx. El primer recorrido parte de operaciones, porcentajes y planteamiento. El segundo usa guías y simulacros. Comparten los planes de 8, 10 y 16 horas o más, la información para familias, universidades y preguntas frecuentes. La distribución de horas se coordina con el estudiante.
 
 De MF-Pre.zip se conservan los seis motivos de consulta de los bocetos A y B, el reto interactivo y el video servido por separado. Los enlaces de WhatsApp incluyen el objetivo del plan. El usuario adjunta sus archivos en el chat.
 

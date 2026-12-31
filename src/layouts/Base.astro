@@ -4,10 +4,9 @@ import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.w
 import '../styles/global.css';
 import { sitio } from '../data/sitio';
 
-interface Props { titulo: string; descripcion: string; ruta?: string; imagen?: string; imagenAlt?: string; indexar?: boolean; esquema?: object }
-const { titulo, descripcion, ruta = '/', imagen: archivo = sitio.imagen, imagenAlt = sitio.imagenAlt, indexar = true, esquema } = Astro.props;
-const imagen = new URL(archivo, sitio.url).href;
-const direccion = sitio.url + ruta;
+interface Props { titulo: string; descripcion: string; direccion?: string; imagen?: string; imagenAlt?: string; indexar?: boolean; esquema?: object }
+const { titulo, descripcion, direccion = `${sitio.url}/`, imagen: archivo = sitio.imagen, imagenAlt = sitio.imagenAlt, indexar = true, esquema } = Astro.props;
+const imagen = new URL(archivo, direccion).href;
 const fuentes = `@font-face{font-family:Bricolage;src:url(${bricolage}) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:NunitoV;src:url(${nunito}) format('woff2');font-weight:200 1000;font-display:swap}`;
 ---
 <!doctype html>

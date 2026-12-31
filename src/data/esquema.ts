@@ -4,20 +4,20 @@ import { faqs, resumen, servicios, sitio } from './sitio';
 export const org = `${sitio.academiaUrl}/#organizacion`;
 const pagina = `${sitio.url}/#pagina`;
 
-// Academia y sitio: iguales en todas las páginas
-export const comunes = [
+// Academia (igual en todas las páginas) y sitio (uno por dominio)
+export const comunes = (url: string, nombre: string) => [
   {
     '@type': 'EducationalOrganization', '@id': org, name: sitio.nombre, url: sitio.academiaUrl,
     logo: `${sitio.url}/logo-matefacil.webp`, sameAs: [sitio.facebook, sitio.tiktok],
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${sitio.whatsapp}`, availableLanguage: 'es' },
   },
-  { '@type': 'WebSite', '@id': `${sitio.url}/#web`, url: `${sitio.url}/`, name: 'Clases de Mate Fácil Academy', inLanguage: 'es-PE', publisher: { '@id': org } },
+  { '@type': 'WebSite', '@id': `${url}/#web`, url: `${url}/`, name: nombre, inLanguage: 'es-PE', publisher: { '@id': org } },
 ];
 
 export const esquema = {
   '@context': 'https://schema.org',
   '@graph': [
-    ...comunes,
+    ...comunes(sitio.url, 'Clases de Mate Fácil Academy'),
     {
       '@type': 'WebPage', '@id': pagina, url: `${sitio.url}/`, name: sitio.titulo, description: sitio.descripcion, abstract: resumen,
       inLanguage: 'es-PE', dateModified: sitio.actualizado, isPartOf: { '@id': `${sitio.url}/#web` }, publisher: { '@id': org },

@@ -1,10 +1,10 @@
-// Contenido de /preuniversitario. De aquí salen la página, sus datos estructurados y su parte en llms-full.txt.
+// Contenido de pre.matefacilacademy.org (archivo /preuniversitario). De aquí salen la página, sus datos estructurados y su parte en llms-full.txt.
 // Une los textos «Nivelación» y «Academia» (dic. 2026): dos puntos de partida y una sola forma de trabajar.
 import { comunes, org } from './esquema';
 import { servicios, sitio } from './sitio';
 
 export const pre = {
-  ruta: '/preuniversitario',
+  url: `${sitio.preUrl}/`,
   titulo: 'Matemática preuniversitaria online, 1 a 1 | Mate Fácil',
   descripcion:
     'Clases particulares online de matemática para tu examen de admisión. Recupera la base o refuerza lo que ves en tu academia. Consulta precios y horarios.',
@@ -165,18 +165,18 @@ export const cierre = {
   mensaje: 'Hola, quiero coordinar una clase para revisar un ejercicio que se me quedó pendiente. Les envío la foto.',
 };
 
-const url = sitio.url + pre.ruta;
+const { url } = pre;
 const pagina = `${url}#pagina`;
 
 export const esquemaPre = {
   '@context': 'https://schema.org',
   '@graph': [
-    ...comunes,
+    ...comunes(sitio.preUrl, 'Preuniversitario Mate Fácil Academy'),
     {
       '@type': 'WebPage', '@id': pagina, url, name: pre.titulo, description: pre.descripcion, inLanguage: 'es-PE',
-      dateModified: sitio.actualizado, isPartOf: { '@id': `${sitio.url}/#web` }, publisher: { '@id': org },
+      dateModified: sitio.actualizado, isPartOf: { '@id': `${url}#web` }, publisher: { '@id': org },
       breadcrumb: { '@id': `${url}#ruta` }, mainEntity: { '@id': `${url}#servicio` },
-      primaryImageOfPage: { '@type': 'ImageObject', url: sitio.url + pre.imagen, width: 1200, height: 630, description: pre.imagenAlt },
+      primaryImageOfPage: { '@type': 'ImageObject', url: sitio.preUrl + pre.imagen, width: 1200, height: 630, description: pre.imagenAlt },
     },
     {
       '@type': 'BreadcrumbList', '@id': `${url}#ruta`,
@@ -187,7 +187,7 @@ export const esquemaPre = {
     },
     {
       '@type': 'Service', '@id': `${url}#servicio`, url, name: 'Clases particulares de matemática preuniversitaria', description: pre.descripcion,
-      image: sitio.url + pre.foto, serviceType: 'Clases particulares de matemáticas online en vivo', provider: { '@id': org },
+      image: sitio.preUrl + pre.foto, serviceType: 'Clases particulares de matemáticas online en vivo', provider: { '@id': org },
       areaServed: { '@type': 'Country', name: 'Perú' },
       audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Postulantes a universidades públicas y privadas del Perú' },
       availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, name: 'Clases online en vivo' },

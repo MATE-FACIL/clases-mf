@@ -21,7 +21,7 @@ ${servicios.map((s) => `- [${s.titulo}](${sitio.url}/#${s.id}): ${s.respuesta}`)
 
 ## Información
 
-- [Matemática preuniversitaria](${sitio.url}${pre.ruta}): ${pre.descripcion}
+- [Matemática preuniversitaria](${pre.url}): ${pre.descripcion}
 - [Recuperación escolar y reforzamiento vacacional](${sitio.url}/#recuperacion): ${recuperacion.texto}
 - [Hacer diagnóstico gratuito](${sitio.diagnosticoUrl})
 - [Cómo empezar](${sitio.url}/#como-empezar): ${pasos.map((p) => p.titulo.toLowerCase()).join(', ')}.
@@ -85,17 +85,17 @@ ${recuperacion.texto}
 
 ${lista(recuperacion.casos.map((c) => `${c.titulo}: ${c.texto}`))}
 
-## [Matemática preuniversitaria](${sitio.url}${pre.ruta})
+## [Matemática preuniversitaria](${pre.url})
 
 ${pre.descripcion}
 
-${casos.map((c) => `[${c.titulo}](${sitio.url}${pre.ruta}#caso-${c.id}). ${c.intro}\n${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}`).join('\n\n')}
+${casos.map((c) => `[${c.titulo}](${pre.url}#caso-${c.id}). ${c.intro}\n${lista(c.dudas.map((d) => `${d.titulo}. ${d.texto}`))}`).join('\n\n')}
 
-[Horas de referencia](${sitio.url}${pre.ruta}#horas)
+[Horas de referencia](${pre.url}#horas)
 
 ${casos.map((c) => `### ${c.titulo}\n${lista(horas.planes.map((p) => `${p.cantidad} horas${p.cantidad === 16 ? ' o más' : ''} — ${p[c.id].titulo}. ${p[c.id].texto}`))}`).join('\n\n')}
 
-### [${clase.titulo}](${sitio.url}${pre.ruta}#clase)
+### [${clase.titulo}](${pre.url}#clase)
 
 ${clase.texto}
 

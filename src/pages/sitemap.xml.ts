@@ -25,9 +25,9 @@ ${videos.map((v) => `    <video:video>
     </video:video>`).join('\n')}
   </url>
   <url>
-    <loc>${sitio.url}${pre.ruta}</loc>
+    <loc>${pre.url}</loc>
     <lastmod>${sitio.actualizado}</lastmod>
-${[pre.foto, ...casos.map((c) => `/preuniversitario/${c.id}.webp`), '/preuniversitario/familia.webp'].map((i) => `    <image:image><image:loc>${sitio.url}${i}</image:loc></image:image>`).join('\n')}
+${[pre.foto, ...casos.map((c) => `/preuniversitario/${c.id}.webp`), '/preuniversitario/familia.webp'].map((i) => `    <image:image><image:loc>${sitio.preUrl}${i}</image:loc></image:image>`).join('\n')}
   </url>
 </urlset>
 `,

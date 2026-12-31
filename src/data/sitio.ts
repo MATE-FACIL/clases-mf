@@ -4,6 +4,7 @@
 export const sitio = {
   nombre: 'Mate Fácil Academy',
   url: 'https://clases.matefacilacademy.org', // debe coincidir con `routes` en wrangler.jsonc
+  preUrl: 'https://pre.matefacilacademy.org', // página para postulantes; también en `routes`
   academiaUrl: 'https://matefacilacademy.org',
   zonaMateUrl: 'https://matefacilacademy.org/zona-mate',
   diagnosticoUrl: 'https://aula.matefacilacademy.org/prueba-de-entrada',
@@ -138,7 +139,7 @@ export const servicios: Servicio[] = [
     },
     mensaje: 'Hola, quiero información sobre las clases preuniversitarias de matemáticas.',
     boton: 'Consultar por preuniversitario',
-    pagina: { href: '/preuniversitario', texto: 'Ver la preparación preuniversitaria' },
+    pagina: { href: `${sitio.preUrl}/`, texto: 'Ver la preparación preuniversitaria' },
   },
   {
     id: 'bachillerato-internacional',

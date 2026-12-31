@@ -2,8 +2,8 @@
 import WhatsApp from './WhatsApp.astro';
 import { servicios, sitio, wa } from '../data/sitio';
 
-// En una subpágina, `raiz="/"` hace que los enlaces a secciones vuelvan a la portada.
-interface Props { raiz?: '' | '/'; aviso?: string }
+// Fuera de la portada, `raiz` es su dirección: los enlaces a secciones vuelven a ella.
+interface Props { raiz?: string; aviso?: string }
 const {
   raiz = '',
   aviso = 'Mate Fácil Academy no está afiliada al International Baccalaureate ni cuenta con su respaldo.',

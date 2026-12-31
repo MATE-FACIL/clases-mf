@@ -10,10 +10,10 @@ import { sitio, wa } from '../data/sitio';
 // Espacio duro: «20 %» y «S/ 80» no se parten en dos líneas
 const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u00a0');
 ---
-<Base titulo={pre.titulo} descripcion={pre.descripcion} ruta={pre.ruta} imagen={pre.imagen} imagenAlt={pre.imagenAlt} esquema={esquemaPre}>
+<Base titulo={pre.titulo} descripcion={pre.descripcion} direccion={pre.url} imagen={pre.imagen} imagenAlt={pre.imagenAlt} esquema={esquemaPre}>
   <a class="saltar" href="#contenido">Ir al contenido</a>
   <Cabecera mensaje={pre.mensaje} enlaces={[
-    { href: '/#niveles', texto: 'Todos los niveles' },
+    { href: `${sitio.url}/#niveles`, texto: 'Todos los niveles' },
     { href: '#tu-caso', texto: 'Tu caso' },
     { href: '#ejercicio', texto: 'Ejercicio' },
     { href: '#horas', texto: 'Horas' },
@@ -24,7 +24,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
     <section class="hero">
       <div class="contenedor hero__fila">
         <div class="hero__texto">
-          <nav class="migas" aria-label="Ruta de navegación"><a href="/">Clases</a><span aria-hidden="true">/</span><span aria-current="page">Preuniversitario</span></nav>
+          <nav class="migas" aria-label="Ruta de navegación"><a href={`${sitio.url}/`}>Clases</a><span aria-hidden="true">/</span><span aria-current="page">Preuniversitario</span></nav>
           <h1>Matemática para tu <span>examen de admisión<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16Q170 -8 411 9Q421 11 416 15Q226 5 9 22Q0 23 4 16" fill="currentColor" /></svg></span></h1>
           <div class="hero__apoyo">
             <p class="bajada">{pre.bajada}</p>
@@ -218,7 +218,7 @@ const junto = (t: string) => t.replace(/ %/g, '\u00a0%').replace(/S\/ /g, 'S/\u0
     </section>
   </main>
 
-  <Pie raiz="/" aviso="Mate Fácil Academy no está afiliada a las universidades mencionadas ni representa a ninguna de ellas." />
+  <Pie raiz={`${sitio.url}/`} aviso="Mate Fácil Academy no está afiliada a las universidades mencionadas ni representa a ninguna de ellas." />
 
   <a class="btn flotante" href={wa(pre.mensaje)} hidden><WhatsApp /> Consultar precio y horarios</a>
 </Base>

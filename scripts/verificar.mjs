@@ -26,11 +26,12 @@ const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
 exige(canonical?.startsWith('https://') && canonical === meta('og:url'), 'revisar canonical y og:url');
 exige(leer('sitemap.xml').includes(`<loc>${canonical}</loc>`), 'canonical ausente del sitemap');
 exige(leer('robots.txt').includes(`Sitemap: ${canonical}sitemap.xml`), 'sitemap ausente de robots.txt');
+const pre = 'https://pre.matefacilacademy.org/';
 // Todo archivo propio citado en sitemap, datos estructurados y llms debe existir en dist/
 const mapa = leer('sitemap.xml');
 exige((mapa.match(/<video:video>/g) ?? []).length === esquema['@graph'].filter((n) => n['@type'] === 'VideoObject').length, 'los videos del sitemap no coinciden con los datos estructurados');
 for (const texto of [mapa, JSON.stringify(esquema), leer('llms.txt'), leer('llms-full.txt')]) {
-  for (const [, ruta] of texto.matchAll(new RegExp(`${canonical}([\\w/.-]+\\.\\w+)`, 'g'))) exige(existsSync(`dist/${ruta}`), `no existe /${ruta}`);
+  for (const [, ruta] of texto.matchAll(new RegExp(`(?:${canonical}|${pre})([\\w/.-]+\\.\\w+)`, 'g'))) exige(existsSync(`dist/${ruta}`), `no existe /${ruta}`);
 }
 for (const red of ['og', 'twitter']) {
   exige(meta(red + ':title') === titulo, `título de ${red}`);
@@ -45,31 +46,30 @@ for (const pregunta of preguntas) {
   const id = new URL(pregunta.url).hash.slice(1);
   exige(ids.includes(id) && html.includes(pregunta.name) && html.includes(pregunta.acceptedAnswer.text), `revisar pregunta #${id}`);
 }
-for (const archivo of ['llms.txt', 'llms-full.txt']) {
-  for (const [, id] of leer(archivo).matchAll(/\]\(https:\/\/[^/]+\/#([\w-]+)\)/g)) exige(ids.includes(id), `enlace roto #${id} en ${archivo}`);
-}
+const enLlms = (base) => ['llms.txt', 'llms-full.txt'].flatMap((f) => [...leer(f).matchAll(/\]\((https:\/\/[^/]+\/)#([\w-]+)\)/g)]).filter((m) => m[1] === base).map((m) => m[2]);
+for (const id of enLlms(canonical)) exige(ids.includes(id), `enlace roto #${id} en llms`);
 // La CSP bloquea scripts en línea
 exige(!/<script(?![^>]*(src=|ld\+json))/.test(html), 'hay un script en línea');
 
-// Subpáginas: lo mismo, más los enlaces de vuelta a secciones de la portada
-for (const nombre of ['preuniversitario']) {
+// Páginas con dominio propio: lo mismo, más los enlaces de vuelta a secciones de la portada
+for (const [nombre, direccion] of [['preuniversitario', pre]]) {
   const sub = leer(`${nombre}.html`);
   const dato = (n) => sub.match(new RegExp(`(?:property|name)="${n}" content="([^"]+)"`))?.[1];
   const avisa = (ok, texto) => exige(ok, `${nombre}: ${texto}`);
   const suTitulo = sub.match(/<title>(.*?)<\/title>/)[1];
-  const direccion = canonical + nombre;
   avisa((sub.match(/<h1/g) ?? []).length === 1, 'debe haber un solo h1');
   avisa(suTitulo.length <= 60, `title de ${suTitulo.length} caracteres`);
   avisa(dato('description').length <= 160, `description de ${dato('description').length} caracteres`);
   avisa(sub.includes(`rel="canonical" href="${direccion}"`) && dato('og:url') === direccion, 'revisar canonical y og:url');
   avisa(mapa.includes(`<loc>${direccion}</loc>`), 'ausente del sitemap');
-  avisa(dato('og:title') === suTitulo && existe(dato('og:image').replace(canonical, '')), 'revisar og:title y og:image');
-  avisa(html.includes(`href="/${nombre}"`), 'la portada no la enlaza');
+  avisa(dato('og:title') === suTitulo && dato('og:image').startsWith(direccion) && existe(new URL(dato('og:image')).pathname), 'revisar og:title y og:image');
+  avisa(html.includes(`href="${direccion}"`), 'la portada no la enlaza');
   avisa(!/<script(?![^>]*(src=|ld\+json))/.test(sub), 'hay un script en línea');
   const suyos = [...sub.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   avisa(new Set(suyos).size === suyos.length, 'hay id repetidos');
   for (const [, id] of sub.matchAll(/href="#([^"]+)"/g)) avisa(suyos.includes(id), `enlace roto #${id}`);
-  for (const [, id] of sub.matchAll(/href="\/#([^"]+)"/g)) avisa(ids.includes(id), `enlace roto /#${id}`);
+  for (const [, id] of sub.matchAll(new RegExp(`href="${canonical}#([^"]+)"`, 'g'))) avisa(ids.includes(id), `enlace roto en la portada #${id}`);
+  for (const id of enLlms(direccion)) avisa(suyos.includes(id), `enlace roto #${id} en llms`);
   for (const [, ruta] of sub.matchAll(/(?:src|href|poster)="(\/[^"#]+)"/g)) avisa(existe(ruta), `no existe ${ruta}`);
   const suEsquema = JSON.parse(sub.match(/application\/ld\+json">(.*?)<\/script>/s)[1]);
   for (const q of suEsquema['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity) {
